@@ -14,7 +14,8 @@ import {
   CheckCircle,
   Phone,
   Mail,
-  MessageCircle
+  MessageCircle,
+  Globe
 } from "lucide-react";
 import kaabaHajj from "@/assets/kaaba-hajj.jpg";
 import medinaMosque from "@/assets/medina-mosque.jpg";
@@ -28,7 +29,6 @@ const ServicesSection = () => {
       image: kaabaHajj,
       features: ["5-star hotels", "Expert guides", "Group support", "Complete arrangements"],
       color: "yellow",
-      percentage: "40%",
       price: "From PKR 450,000",
       highlight: true
     },
@@ -39,7 +39,6 @@ const ServicesSection = () => {
       image: medinaMosque,
       features: ["Flexible dates", "Premium hotels", "Transportation", "Spiritual guidance"],
       color: "amber",
-      percentage: "40%",
       price: "From PKR 85,000",
       highlight: true
     },
@@ -49,7 +48,6 @@ const ServicesSection = () => {
       description: "Best domestic and international flight deals with trusted airlines",
       features: ["Best prices", "Multiple airlines", "Flexible booking", "24/7 support"],
       color: "gray",
-      percentage: "10%",
       price: "Best Deals"
     },
     {
@@ -58,7 +56,6 @@ const ServicesSection = () => {
       description: "Complete student visa assistance for international education",
       features: ["Document guidance", "Application support", "Interview prep", "Fast processing"],
       color: "yellow",
-      percentage: "5%",
       price: "From PKR 25,000"
     },
     {
@@ -67,7 +64,6 @@ const ServicesSection = () => {
       description: "Amazing tour packages to Malaysia, Singapore, Thailand and more",
       features: ["Malaysia tours", "Singapore packages", "Thailand trips", "Custom itineraries"],
       color: "amber",
-      percentage: "5%",
       price: "From PKR 75,000"
     }
   ];
@@ -109,9 +105,7 @@ const ServicesSection = () => {
           </div>
           
           <p className="text-lg md:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            AL IMDAD TRAVELS offers comprehensive travel services with 
-            <span className="font-semibold text-yellow-600"> 80% focus on Hajj & Umrah</span>, 
-            and additional services for all your travel needs.
+            AL IMDAD TRAVELS offers comprehensive travel services for all your travel needs.
           </p>
         </div>
 
@@ -137,16 +131,12 @@ const ServicesSection = () => {
               )}
               
               <CardHeader className="relative">
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center justify-center mb-4">
                   <div className={`w-12 h-12 md:w-14 md:h-14 rounded-xl bg-gradient-to-br ${
                     service.color === 'gray' ? 'from-yellow-600 to-amber-700 border border-yellow-500/20' : 
                     `from-${service.color}-500 to-${service.color}-600`
                   } flex items-center justify-center shadow-lg`}>
                     <service.icon className="w-6 h-6 md:w-7 md:h-7 text-white" />
-                  </div>
-                  <div className="text-right">
-                    <div className="text-xl md:text-2xl font-bold text-yellow-600">{service.percentage}</div>
-                    <div className="text-xs text-yellow-600">Focus</div>
                   </div>
                 </div>
                 <CardTitle className="text-xl md:text-2xl group-hover:text-yellow-600 transition-colors">
@@ -192,7 +182,7 @@ const ServicesSection = () => {
                     <Clock className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-gray-900 mb-2">15+ Years Experience</h4>
+                    <h4 className="font-bold text-gray-900 mb-2">20+ Years Experience</h4>
                     <p className="text-gray-600">Trusted expertise in Hajj, Umrah, and travel services with thousands of satisfied customers</p>
                   </div>
                 </div>
@@ -230,8 +220,11 @@ const ServicesSection = () => {
                 <div className="w-20 h-20 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg border border-white/30">
                   <Award className="w-10 h-10 text-white" />
                 </div>
-                <h4 className="text-2xl md:text-3xl font-bold mb-4">Ready to Start Your Journey?</h4>
-                <p className="mb-8 text-yellow-100 text-lg">Contact us today for personalized consultation and get the best deals</p>
+                <div className="inline-block bg-gradient-to-r from-yellow-300/30 to-orange-400/30 px-6 py-2 rounded-full text-sm font-bold mb-4 border border-yellow-400/50 shadow-lg">
+                  Special Offer
+                </div>
+                <h4 className="text-2xl md:text-3xl font-bold mb-4">Ready to Start Your Memorable Journey?</h4>
+                <p className="mb-8 text-yellow-100 text-lg">Contact us today and get exclusive early bird discounts for Hajj, Umrah, and all our travel services.</p>
                 <div className="space-y-6">
                   <Button 
                     variant="white" 
@@ -242,28 +235,60 @@ const ServicesSection = () => {
                     <Phone className="w-5 h-5 mr-2" />
                     Get Free Consultation
                   </Button>
-                  <div className="bg-white/10 rounded-xl p-6 backdrop-blur-sm border border-white/20">
-                    <div className="grid grid-cols-1 gap-4 text-base text-yellow-100">
-                      <div className="flex items-center justify-center hover:text-white transition-colors">
-                        <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center mr-3">
-                          <Phone className="w-4 h-4 text-yellow-300" />
-                        </div>
-                        <span className="font-medium">+92 333 0221141</span>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {/* Call Us Now */}
+                  <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 hover:bg-white/20 transition-all duration-300 group">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <Phone className="w-5 h-5 text-yellow-300" />
                       </div>
-                      <div className="flex items-center justify-center hover:text-white transition-colors">
-                        <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center mr-3">
-                          <MessageCircle className="w-4 h-4 text-yellow-300" />
-                        </div>
-                        <span className="font-medium">+92 333 022 1141</span>
-                      </div>
-                      <div className="flex items-center justify-center hover:text-white transition-colors">
-                        <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center mr-3">
-                          <Mail className="w-4 h-4 text-yellow-300" />
-                        </div>
-                        <span className="font-medium">info@alimdadtravels.com</span>
-                      </div>
+                      <h5 className="text-sm font-bold text-white mb-1">Call Us Now</h5>
+                      <p className="text-yellow-100 mb-3 font-medium text-xs">+92 330 0499575</p>
+                      <a 
+                        href="tel:+923300499575"
+                        className="inline-flex items-center justify-center px-4 py-2 bg-white text-yellow-600 rounded-lg text-xs font-semibold hover:bg-yellow-50 transition-colors transform hover:scale-105 shadow-lg"
+                      >
+                        Call Now
+                      </a>
                     </div>
                   </div>
+
+                  {/* Email Us */}
+                  <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 hover:bg-white/20 transition-all duration-300 group">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <Mail className="w-5 h-5 text-yellow-300" />
+                      </div>
+                      <h5 className="text-sm font-bold text-white mb-1">Email Us</h5>
+                      <p className="text-yellow-100 mb-3 font-medium text-xs">info@aitravels.com</p>
+                      <a 
+                        href="mailto:info@aitravels.com"
+                        className="inline-flex items-center justify-center px-4 py-2 bg-white text-yellow-600 rounded-lg text-xs font-semibold hover:bg-yellow-50 transition-colors transform hover:scale-105 shadow-lg"
+                      >
+                        Send Email
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Visit Our Office */}
+                  <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 hover:bg-white/20 transition-all duration-300 group">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <MapPin className="w-5 h-5 text-yellow-300" />
+                      </div>
+                      <h5 className="text-sm font-bold text-white mb-1">Visit Our Office</h5>
+                      <p className="text-yellow-100 mb-3 font-medium text-xs">Karachi, Pakistan</p>
+                      <a 
+                        href="https://www.google.com/maps/dir/?api=1&destination=Karachi%2C+Pakistan"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center px-4 py-2 bg-white text-yellow-600 rounded-lg text-xs font-semibold hover:bg-yellow-50 transition-colors transform hover:scale-105 shadow-lg"
+                      >
+                        Get Directions
+                      </a>
+                    </div>
+                  </div>
+                </div>
                 </div>
               </div>
             </div>

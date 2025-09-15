@@ -23,10 +23,10 @@ import {
   Phone,
   Mail,
   MapPin,
-  ArrowRight,
   Sparkles,
   Gift,
-  Rocket
+  Rocket,
+  Clock
 } from "lucide-react";
 
 // Business Highlights Component
@@ -210,40 +210,64 @@ const AwardsRecognition = () => {
 const PremiumFeatures = () => {
   const features = [
     {
-      icon: Shield,
-      title: "100% Secure & Licensed",
-      description: "Fully licensed by Government of Pakistan and Saudi authorities",
+      icon: Clock,
+      title: "Trusted Experience",
+      description: "Years of expertise in ticketing, Hajj & Umrah, visas, tours, and travel solutions",
       color: "from-yellow-500 to-amber-500"
-    },
-    {
-      icon: Users,
-      title: "Expert Multilingual Team",
-      description: "Professional staff fluent in Urdu, English, and Arabic",
-      color: "from-yellow-600 to-amber-700"
     },
     {
       icon: Heart,
-      title: "Personalized Care",
-      description: "Individual attention and support throughout the journey",
+      title: "Personalized Service",
+      description: "We provide tailored travel packages according to your needs and budget",
+      color: "from-yellow-600 to-amber-700"
+    },
+    {
+      icon: Globe,
+      title: "One-Stop Travel Hub",
+      description: "From flight tickets to visas, hotel bookings, airport transfers, and guided tours – everything under one roof",
       color: "from-amber-500 to-yellow-600"
     },
     {
-      icon: Zap,
-      title: "24/7 Support",
-      description: "Round-the-clock assistance before, during, and after travel",
+      icon: Award,
+      title: "Competitive Prices",
+      description: "Affordable rates with no compromise on quality and reliability",
       color: "from-yellow-500 to-amber-500"
     },
     {
-      icon: Target,
-      title: "Guaranteed Success",
-      description: "99.9% visa approval rate with our expert guidance",
+      icon: Phone,
+      title: "24/7 Customer Support",
+      description: "Always available to assist you at every step of your journey",
       color: "from-yellow-500 to-amber-600"
     },
     {
-      icon: Rocket,
-      title: "Fast Processing",
-      description: "Expedited visa processing and travel arrangements",
-      color: "from-yellow-500 to-amber-600"
+      icon: Users,
+      title: "Strong Global Network",
+      description: "Partnerships with leading airlines, hotels, and tour operators worldwide",
+      color: "from-amber-500 to-yellow-600"
+    },
+    {
+      icon: Star,
+      title: "Hajj & Umrah Expertise",
+      description: "Specialized in providing hassle-free, spiritually fulfilling pilgrimage experiences",
+      color: "from-yellow-500 to-amber-500"
+    },
+    {
+      icon: Shield,
+      title: "Transparent & Honest Deals",
+      description: "No hidden charges; clarity and trust in all our services",
+      color: "from-yellow-600 to-amber-700"
+    },
+    {
+      icon: CheckCircle,
+      title: "Satisfied Clients",
+      description: "Large base of happy and loyal customers who rely on us for their travel needs",
+      color: "from-amber-500 to-yellow-600"
+    },
+    {
+      icon: Users,
+      title: "Professional Team",
+      description: "Friendly and experienced staff committed to making your journey smooth and memorable",
+      color: "from-yellow-500 to-amber-500"
     }
   ];
 
@@ -263,25 +287,19 @@ const PremiumFeatures = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
           {features.map((feature, index) => {
             const IconComponent = feature.icon;
             return (
               <div
                 key={index}
-                className="group bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 border-2 border-gray-100 hover:border-yellow-400/50 hover:shadow-2xl transition-all duration-500 hover:scale-105"
+                className="group bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 border-2 border-gray-100 hover:border-yellow-400/50 hover:shadow-2xl transition-all duration-500 hover:scale-105"
               >
-                <div className={`w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-r ${feature.color} flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-500`}>
-                  <IconComponent className="w-8 h-8 text-white" />
+                <div className={`w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-r ${feature.color} flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-500`}>
+                  <IconComponent className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="text-xl font-black text-gray-800 mb-4 text-center">{feature.title}</h3>
-                <p className="text-gray-600 text-center leading-relaxed">{feature.description}.</p>
-                <div className="mt-6 text-center">
-                  <div className="inline-flex items-center text-yellow-600 font-semibold group-hover:text-yellow-700 transition-colors">
-                    <span>Learn More</span>
-                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform text-yellow-500 group-hover:text-yellow-600" />
-                  </div>
-                </div>
+                <h3 className="text-lg font-black text-gray-800 mb-3 text-center">{feature.title}</h3>
+                <p className="text-gray-600 text-center leading-relaxed text-sm">{feature.description}.</p>
               </div>
             );
           })}
@@ -297,14 +315,14 @@ const ContactCTA = () => {
     {
       icon: Phone,
       title: "Call Us Now",
-      value: "+92 21 111-800-600",
+      value: "+92 330 0499575",
       action: "Call Now",
       color: "from-yellow-500 to-amber-500"
     },
     {
       icon: Mail,
       title: "Email Us",
-      value: "info@alimdadtravels.com",
+      value: "info@aitravels.com",
       action: "Send Email",
       color: "from-yellow-600 to-amber-700"
     },
@@ -336,6 +354,21 @@ const ContactCTA = () => {
         <div className="grid md:grid-cols-3 gap-8 mb-12">
           {contactMethods.map((method, index) => {
             const IconComponent = method.icon;
+            
+            // Generate appropriate link based on method type
+            const getActionLink = () => {
+              switch (method.title) {
+                case "Call Us Now":
+                  return "tel:+923300499575";
+                case "Email Us":
+                  return "mailto:info@aitravels.com?subject=Travel Inquiry - AL IMDAD TRAVELS&body=Hello, I am interested in your travel services. Please provide me with more information about your packages.";
+                case "Visit Our Office":
+                  return "https://www.google.com/maps/dir//AL+IMDAD+TRAVELS+PVT+LTD+(BUKHARI+TRAVELS)+PLOT+%23%D8%8C+FL-4%2F10+Ground+floor%D8%8C+Office+%23+1+MAIN+RASHID%D8%8C+NINHAS+ROAD%D8%8C+near+NIPA+CHOWRANGI,+Block+5+Gulshan-e-Iqbal,+Karachi%E2%80%AD/@24.9197337,67.0950648,16z/data=!4m5!4m4!1m0!1m2!1m1!1s0x3eb338ccc58cfddb:0x70190a2c3a7d667f";
+                default:
+                  return "#";
+              }
+            };
+
             return (
               <div
                 key={index}
@@ -346,28 +379,19 @@ const ContactCTA = () => {
                 </div>
                 <h3 className="text-xl font-bold text-white mb-2">{method.title}</h3>
                 <p className="text-yellow-300 font-semibold mb-4">{method.value}</p>
-                <button className="bg-gradient-to-r from-yellow-500 to-amber-500 text-white px-6 py-3 rounded-xl font-bold hover:from-yellow-600 hover:to-amber-600 transition-all duration-300 hover:scale-105">
+                <a 
+                  href={getActionLink()}
+                  target={method.title === "Visit Our Office" ? "_blank" : "_self"}
+                  rel={method.title === "Visit Our Office" ? "noopener noreferrer" : ""}
+                  className="inline-block bg-gradient-to-r from-yellow-500 to-amber-500 text-white px-6 py-3 rounded-xl font-bold hover:from-yellow-600 hover:to-amber-600 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
+                >
                   {method.action}
-                </button>
+                </a>
               </div>
             );
           })}
         </div>
 
-        <div className="text-center">
-          <div className="bg-gradient-to-r from-yellow-500 to-amber-500 rounded-3xl p-8 max-w-4xl mx-auto">
-            <h3 className="text-3xl font-black text-white mb-4">
-              🎉 Limited Time Offer: Early Bird Discount
-            </h3>
-            <p className="text-xl text-white/90 mb-6">
-              Register now and save up to 15% on all our Hajj, Umrah, and travel packages.
-            </p>
-            <button className="bg-white text-yellow-600 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-gray-100 transition-all duration-300 hover:scale-105">
-              <Calendar className="w-6 h-6 inline mr-2" />
-              Book Your Spot Now
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   );

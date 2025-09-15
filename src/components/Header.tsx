@@ -45,14 +45,15 @@ const Header = () => {
   const navItems: NavItem[] = [
     { label: "Home", href: "/" },
     { 
-      label: "Hajj 2025", 
+      label: "Hajj", 
       href: "/hajj", 
       highlight: true, 
       icon: Crown,
       dropdown: [
         { label: "Hajj Packages", href: "/hajj#packages" },
-        { label: "Requirements", href: "/hajj#requirements" },
-        { label: "Registration", href: "/hajj#registration" }
+        { label: "Hajj Facilities", href: "/hajj#facilities" },
+        { label: "Hajj FAQ's", href: "/hajj-faq" },
+        { label: "Hajj Album", href: "/hajj#album" }
       ]
     },
     { 
@@ -61,8 +62,9 @@ const Header = () => {
       icon: Star,
       dropdown: [
         { label: "Umrah Packages", href: "/umrah#packages" },
-        { label: "Year-round Umrah", href: "/umrah#yearround" },
-        { label: "Ramadan Umrah", href: "/umrah#ramadan" }
+        { label: "Umrah Plus International Tour", href: "/umrah#international-tour" },
+        { label: "Umrah FAQs", href: "/umrah#faq" },
+        { label: "Umrah Query Form", href: "/umrah#query-form" }
       ]
     },
     { label: "Tickets", href: "/tickets" },
@@ -105,19 +107,19 @@ const Header = () => {
           
           {/* Phone, Email, Blog & FAQ */}
           <div className="flex items-center space-x-4 md:space-x-6">
-            <a href="tel:+923330221141" className="flex items-center space-x-2 hover:opacity-90 cursor-pointer transition-opacity">
+            <a href="tel:+923300499575" className="flex items-center space-x-2 hover:opacity-90 cursor-pointer transition-opacity">
               <Phone className="w-4 h-4 md:w-5 md:h-5 animate-pulse text-black" />
               <span className="font-semibold text-sm md:text-base text-black hidden sm:inline">
-                +92 333 0221141
+                +92 330 0499575
               </span>
               <span className="font-semibold text-sm md:text-base text-black sm:hidden">
-                +92 333 0221141
+                +92 330 0499575
               </span>
             </a>
-            <a href="mailto:info@alimdadtravels.com" className="flex items-center space-x-2 hover:opacity-90 cursor-pointer transition-opacity">
+            <a href="mailto:info@aitravels.com" className="flex items-center space-x-2 hover:opacity-90 cursor-pointer transition-opacity">
               <Mail className="w-4 h-4 md:w-5 md:h-5 text-black" />
               <span className="font-semibold text-sm md:text-base text-black hidden md:inline">
-                info@alimdadtravels.com
+                info@aitravels.com
               </span>
               <span className="font-semibold text-sm md:text-base text-black md:hidden">
                 Email Us
@@ -144,13 +146,13 @@ const Header = () => {
 
           {/* Center - Hajj 2025 Registration & Book Now */}
           <div className="flex items-center space-x-4 md:space-x-6">
-            {/* Hajj 2025 Registration Open */}
+            {/* Hajj 2026 Registration Open */}
             <div className="flex items-center justify-center bg-gradient-to-r from-yellow-300/30 to-orange-400/30 px-4 py-2 rounded-full border border-yellow-400/50 shadow-lg">
               <span className="font-bold text-sm md:text-base text-black hidden sm:inline">
-                Hajj 2025 Registration Open
+                Hajj 2026 Registration Open
               </span>
               <span className="font-bold text-sm md:text-base text-black sm:hidden">
-                Hajj 2025
+                Hajj 2026
               </span>
             </div>
             

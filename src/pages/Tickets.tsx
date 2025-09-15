@@ -809,8 +809,8 @@ export default function Tickets() {
                   <Mail className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-xl md:text-2xl font-bold mb-4 text-white">Email Us</h3>
-                <a href="mailto:info@alimdadtravels.com" className="text-yellow-400 hover:text-yellow-300 font-semibold text-lg transition-colors duration-300">
-                  info@alimdadtravels.com
+                <a href="mailto:info@aitravels.com" className="text-yellow-400 hover:text-yellow-300 font-semibold text-lg transition-colors duration-300">
+                  info@aitravels.com
                 </a>
               </div>
 

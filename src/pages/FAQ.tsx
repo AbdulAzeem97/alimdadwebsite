@@ -51,7 +51,7 @@ const FAQ = () => {
     },
     {
       question: "Contact Details (Department-wise)",
-      answer: "📚 Study Abroad & Immigration – Alex 📱 0333 0221140 🔗 WhatsApp: wa.me/923330221140 📚 Study Abroad & Immigration – Saqib 📱 0333 0221145 🔗 WhatsApp: wa.me/923330221145 ✈️ International Tickets – Haseeb 📱 0333 0221141 🔗 WhatsApp: wa.me/923330221141 🚌 Domestic Tickets – Baqir 📱 0333 0221142 🔗 WhatsApp: wa.me/923330221142 🕋 Hajj & Umrah – Shiraz 📱 0333 0221143 🔗 WhatsApp: wa.me/923330221143 🕋 Hajj & Umrah – Arif 📱 0333 0221144 🔗 WhatsApp: wa.me/923330221144 🌍 Visit Visas & Tours – Azan 📱 0330 0499582 🔗 WhatsApp: wa.me/923300499582 ☎️ Landline (General Queries): 021-34966410 / 11 | 021-34800090 📧 Email Contacts: ticketing@aitravels.com studyabroad@aitravels.com hajj.umrah@aitravels.com visa.tours@aitravels.com 🌐 Website: www.aitravels.com"
+      answer: "📚 Study Abroad & Immigration\n📱 0333 0221140\n🔗 WhatsApp: wa.me/923330221140\n\n📚 Study Abroad & Immigration\n📱 0333 0221145\n🔗 WhatsApp: wa.me/923330221145\n\n✈️ International Tickets\n📱 0333 0221141\n🔗 WhatsApp: wa.me/923330221141\n\n🚌 Domestic Tickets\n📱 0333 0221142\n🔗 WhatsApp: wa.me/923330221142\n\n🕋 Hajj & Umrah\n📱 0333 0221143\n🔗 WhatsApp: wa.me/923330221143\n\n🕋 Hajj & Umrah\n📱 0333 0221144\n🔗 WhatsApp: wa.me/923330221144\n\n🌍 Visit Visas & Tours\n📱 0330 0499582\n🔗 WhatsApp: wa.me/923300499582\n\n☎️ Landline (General Queries)\n021-34966410 / 11 | 021-34800090\n\n📧 Email Contacts\nticketing@aitravels.com\nstudyabroad@aitravels.com\nhajj.umrah@aitravels.com\nvisa.tours@aitravels.com\n\n🌐 Website: www.aitravels.com"
     }
   ];
 

@@ -753,7 +753,7 @@ const Tours = () => {
                 <Mail className="w-8 h-8 text-yellow-400" />
                 <div className="text-left">
                   <div className="text-gray-300 text-sm">Email us</div>
-                  <div className="text-white font-bold text-xl">info@alimdadtravels.com</div>
+                  <div className="text-white font-bold text-xl">info@aitravels.com</div>
                 </div>
               </div>
             </div>

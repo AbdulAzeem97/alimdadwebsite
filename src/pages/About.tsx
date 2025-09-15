@@ -25,8 +25,8 @@ import {
 
 const About = () => {
   const stats = [
-    { number: "15+", label: "Years Experience", icon: Clock },
-    { number: "10,000+", label: "Happy Pilgrims", icon: Users },
+    { number: "20+", label: "Years Experience", icon: Clock },
+    { number: "20,000+", label: "Happy Pilgrims", icon: Users },
     { number: "100%", label: "Satisfaction Rate", icon: Heart },
     { number: "50+", label: "Destinations", icon: Globe }
   ];
@@ -195,11 +195,11 @@ const About = () => {
                   </div>
                   <div className="flex items-center space-x-3">
                     <CheckCircle className="w-5 h-5 text-green-300" />
-                    <span>15+ Years of Experience</span>
+                    <span>20+ Years of Experience</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <CheckCircle className="w-5 h-5 text-green-300" />
-                    <span>10,000+ Satisfied Customers</span>
+                    <span>20,000+ Satisfied Customers</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <CheckCircle className="w-5 h-5 text-green-300" />

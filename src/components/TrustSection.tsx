@@ -21,7 +21,7 @@ const TrustSection = () => {
             Why Trust <span className="text-yellow-600">AL IMDAD TRAVELS</span>?
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            We are a government-authorized travel agency with over 15 years of experience in serving pilgrims and travelers worldwide.
+            We are a government-authorized travel agency with over 20 years of experience in serving pilgrims and travelers worldwide.
           </p>
         </div>
 
@@ -46,9 +46,9 @@ const TrustSection = () => {
             <div className="w-16 h-16 bg-gradient-to-br from-yellow-500 to-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
               <Award className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-4 text-center">15+ Years Experience</h3>
+            <h3 className="text-xl font-bold text-gray-900 mb-4 text-center">20+ Years Experience</h3>
             <p className="text-gray-600 text-center mb-6">
-              Over 15 years of experience in organizing Hajj and Umrah journeys with thousands of satisfied customers.
+              Over 20 years of experience in organizing Hajj and Umrah journeys with thousands of satisfied customers.
             </p>
             <div className="flex items-center justify-center space-x-2">
               <Star className="w-5 h-5 text-yellow-500" />
@@ -61,9 +61,9 @@ const TrustSection = () => {
             <div className="w-16 h-16 bg-gradient-to-br from-amber-500 to-yellow-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg border border-yellow-500/20">
               <Users className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-4 text-center">10,000+ Happy Customers</h3>
+            <h3 className="text-xl font-bold text-gray-900 mb-4 text-center">20,000+ Happy Customers</h3>
             <p className="text-gray-600 text-center mb-6">
-              Successfully served over 10,000 pilgrims and travelers with 100% customer satisfaction rate.
+              Successfully served over 20,000 pilgrims and travelers with 100% customer satisfaction rate.
             </p>
             <div className="flex items-center justify-center space-x-2">
               <CheckCircle className="w-5 h-5 text-amber-500" />

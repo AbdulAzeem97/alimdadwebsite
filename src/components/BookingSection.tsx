@@ -5,25 +5,52 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Calendar, Plane, Users, MapPin, Phone, Mail, Send, CheckCircle, MessageCircle } from "lucide-react";
+import { Calendar, Plane, Users, MapPin, Phone, Mail, Send, CheckCircle, MessageCircle, GraduationCap, Globe } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const BookingSection = () => {
   const [formData, setFormData] = useState({
-    serviceType: '',
+    // Common fields
+    clientName: '',
+    contactNumber: '',
+    email: '',
+    travelers: '1',
+    
+    // Hajj fields
+    hajjPackage: '',
+    hajjYear: '',
+    hajjDays: '',
+    departureCity: '',
+    customCity: '',
+    
+    // Umrah fields
+    umrahDays: '',
+    umrahDate: '',
+    hotelCategory: '',
+    
+    // Flight fields
     from: '',
     to: '',
     departure: '',
     return: '',
-    travelers: '1',
     tripType: 'roundtrip',
-    package: '',
-    duration: '',
-    hotelCategory: '',
-    destination: '',
-    travelDate: '',
-    hajjYear: '',
-    departureCity: ''
+    
+    // Visit Visa fields
+    visaCountry: '',
+    visaTravelDate: '',
+    
+    // Tour fields
+    tourDestination: '',
+    tourDays: '',
+    tourDate: '',
+    
+    // Study Abroad fields
+    studentName: '',
+    studyCountry: '',
+    lastQualification: '',
+    studyBudget: '',
+    studentContact: '',
+    studentEmail: ''
   });
 
   const [loading, setLoading] = useState(false);
@@ -32,6 +59,42 @@ const BookingSection = () => {
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const getDepartmentContacts = (serviceType: string) => {
+    const contacts = {
+      hajj: {
+        whatsapp: 'https://wa.me/923330221143',
+        email: 'hajj@aitravels.com',
+        phone: '+92 333 0221143'
+      },
+      umrah: {
+        whatsapp: 'https://wa.me/923330221143',
+        email: 'hajj@aitravels.com',
+        phone: '+92 333 0221143'
+      },
+      flights: {
+        whatsapp: 'https://wa.me/923330221141',
+        email: 'tickets@aitravels.com',
+        phone: '+92 333 0221141'
+      },
+      visa: {
+        whatsapp: 'https://wa.me/923330221142',
+        email: 'visa@aitravels.com',
+        phone: '+92 333 0221142'
+      },
+      tours: {
+        whatsapp: 'https://wa.me/923330221142',
+        email: 'tours@aitravels.com',
+        phone: '+92 333 0221142'
+      },
+      study: {
+        whatsapp: 'https://wa.me/923330221140',
+        email: 'study@aitravels.com',
+        phone: '+92 330 0221140'
+      }
+    };
+    return contacts[serviceType] || contacts.flights;
   };
 
   const handleSubmit = async (e: React.FormEvent, serviceType: string) => {
@@ -43,37 +106,57 @@ const BookingSection = () => {
 
     setLoading(false);
     
+    const contacts = getDepartmentContacts(serviceType);
+    
     toast({
-      title: "Booking Request Submitted! 🎉",
-      description: `Your ${serviceType} request has been received. Our team will contact you within 24 hours with the best options and pricing.`,
+      title: "Quote Request Submitted! 🎉",
+      description: `Your ${serviceType} request has been sent to our ${serviceType} department. We'll contact you within 24 hours.`,
     });
 
     // Reset form
     setFormData({
-      serviceType: '',
+      clientName: '',
+      contactNumber: '',
+      email: '',
+      travelers: '1',
+      hajjPackage: '',
+      hajjYear: '',
+      hajjDays: '',
+      departureCity: '',
+      customCity: '',
+      umrahDays: '',
+      umrahDate: '',
+      hotelCategory: '',
       from: '',
       to: '',
       departure: '',
       return: '',
-      travelers: '1',
       tripType: 'roundtrip',
-      package: '',
-      duration: '',
-      hotelCategory: '',
-      destination: '',
-      travelDate: '',
-      hajjYear: '',
-      departureCity: ''
+      visaCountry: '',
+      visaTravelDate: '',
+      tourDestination: '',
+      tourDays: '',
+      tourDate: '',
+      studentName: '',
+      studyCountry: '',
+      lastQualification: '',
+      studyBudget: '',
+      studentContact: '',
+      studentEmail: ''
     });
   };
 
-  const handleContactClick = () => {
-    window.location.href = '/contact';
+  const handleWhatsAppClick = (serviceType: string) => {
+    const contacts = getDepartmentContacts(serviceType);
+    const message = encodeURIComponent(`Hi! I'm interested in your ${serviceType} services. Can you please provide more information?`);
+    window.open(`${contacts.whatsapp}?text=${message}`, '_blank');
   };
 
-  const handleWhatsAppClick = () => {
-    const message = encodeURIComponent("Hi! I'm interested in your travel services. Can you please provide more information?");
-    window.open(`https://wa.me/923330221141?text=${message}`, '_blank');
+  const handleEmailClick = (serviceType: string) => {
+    const contacts = getDepartmentContacts(serviceType);
+    const subject = encodeURIComponent(`Inquiry about ${serviceType} services`);
+    const body = encodeURIComponent(`Hello,\n\nI am interested in your ${serviceType} services. Please provide more information.\n\nThank you.`);
+    window.open(`mailto:${contacts.email}?subject=${subject}&body=${body}`, '_blank');
   };
 
   return (
@@ -91,7 +174,7 @@ const BookingSection = () => {
           </p>
         </div>
 
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <Card className="bg-white shadow-2xl border-0 overflow-hidden">
             <CardHeader className="bg-gradient-to-r from-yellow-500 to-amber-500 text-white text-center py-8">
               <CardTitle className="text-2xl md:text-3xl font-bold">Search & Book</CardTitle>
@@ -99,7 +182,7 @@ const BookingSection = () => {
             </CardHeader>
             <CardContent className="p-6 md:p-8">
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-8 bg-gray-100 p-1 rounded-xl">
+                <TabsList className="grid w-full grid-cols-2 md:grid-cols-6 mb-8 bg-gray-100 p-1 rounded-xl">
                   <TabsTrigger 
                     value="hajj" 
                     className="flex items-center space-x-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-yellow-500 data-[state=active]:to-amber-500 data-[state=active]:text-white rounded-lg transition-all duration-300"
@@ -122,20 +205,35 @@ const BookingSection = () => {
                     <span className="hidden sm:inline">Flights</span>
                   </TabsTrigger>
                   <TabsTrigger 
+                    value="visa" 
+                    className="flex items-center space-x-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-yellow-500 data-[state=active]:to-amber-500 data-[state=active]:text-white rounded-lg transition-all duration-300"
+                  >
+                    <Globe className="w-4 h-4" />
+                    <span className="hidden sm:inline">Visit Visa</span>
+                  </TabsTrigger>
+                  <TabsTrigger 
                     value="tours" 
                     className="flex items-center space-x-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-yellow-500 data-[state=active]:to-amber-500 data-[state=active]:text-white rounded-lg transition-all duration-300"
                   >
                     <MapPin className="w-4 h-4" />
                     <span className="hidden sm:inline">Tours</span>
                   </TabsTrigger>
+                  <TabsTrigger 
+                    value="study" 
+                    className="flex items-center space-x-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-yellow-500 data-[state=active]:to-amber-500 data-[state=active]:text-white rounded-lg transition-all duration-300"
+                  >
+                    <GraduationCap className="w-4 h-4" />
+                    <span className="hidden sm:inline">Study Abroad</span>
+                  </TabsTrigger>
                 </TabsList>
 
+                {/* Hajj Tab */}
                 <TabsContent value="hajj" className="space-y-6">
-                  <form onSubmit={(e) => handleSubmit(e, 'Hajj')} className="space-y-6">
+                  <form onSubmit={(e) => handleSubmit(e, 'hajj')} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <Label htmlFor="hajj-package" className="text-gray-700 font-semibold">Hajj Package</Label>
-                        <Select value={formData.package} onValueChange={(value) => handleInputChange('package', value)}>
+                        <Select value={formData.hajjPackage} onValueChange={(value) => handleInputChange('hajjPackage', value)}>
                           <SelectTrigger className="form-input">
                             <SelectValue placeholder="Select package type" />
                           </SelectTrigger>
@@ -156,23 +254,25 @@ const BookingSection = () => {
                           <SelectContent>
                             <SelectItem value="2025">Hajj 2025</SelectItem>
                             <SelectItem value="2026">Hajj 2026</SelectItem>
+                            <SelectItem value="2027">Hajj 2027</SelectItem>
+                            <SelectItem value="2028">Hajj 2028</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
                       <div>
-                        <Label htmlFor="travelers" className="text-gray-700 font-semibold">Number of Travelers</Label>
+                        <Label htmlFor="hajj-days" className="text-gray-700 font-semibold">Number of Days</Label>
                         <Input 
                           type="number" 
-                          placeholder="2" 
+                          placeholder="Enter number of days" 
                           min="1" 
-                          max="10"
-                          value={formData.travelers}
-                          onChange={(e) => handleInputChange('travelers', e.target.value)}
+                          max="30"
+                          value={formData.hajjDays}
+                          onChange={(e) => handleInputChange('hajjDays', e.target.value)}
                           className="form-input"
                         />
                       </div>
                       <div>
-                        <Label htmlFor="city" className="text-gray-700 font-semibold">Departure City</Label>
+                        <Label htmlFor="departure-city" className="text-gray-700 font-semibold">Departure City</Label>
                         <Select value={formData.departureCity} onValueChange={(value) => handleInputChange('departureCity', value)}>
                           <SelectTrigger className="form-input">
                             <SelectValue placeholder="Select city" />
@@ -183,48 +283,131 @@ const BookingSection = () => {
                             <SelectItem value="islamabad">Islamabad</SelectItem>
                             <SelectItem value="peshawar">Peshawar</SelectItem>
                             <SelectItem value="quetta">Quetta</SelectItem>
+                            <SelectItem value="other">Other</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
+                      {formData.departureCity === 'other' && (
+                        <div className="md:col-span-2">
+                          <Label htmlFor="custom-city" className="text-gray-700 font-semibold">City Name</Label>
+                          <Input 
+                            placeholder="Enter your city name" 
+                            value={formData.customCity}
+                            onChange={(e) => handleInputChange('customCity', e.target.value)}
+                            className="form-input"
+                          />
+                        </div>
+                      )}
                     </div>
+                    
+                    {/* Client Information */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-gray-200">
+                      <div>
+                        <Label htmlFor="client-name" className="text-gray-700 font-semibold">Client Name *</Label>
+                        <Input 
+                          placeholder="Your full name" 
+                          value={formData.clientName}
+                          onChange={(e) => handleInputChange('clientName', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="contact-number" className="text-gray-700 font-semibold">Contact Number *</Label>
+                        <Input 
+                          placeholder="+92 300 1234567" 
+                          value={formData.contactNumber}
+                          onChange={(e) => handleInputChange('contactNumber', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="email" className="text-gray-700 font-semibold">Email Address *</Label>
+                        <Input 
+                          type="email"
+                          placeholder="your@email.com" 
+                          value={formData.email}
+                          onChange={(e) => handleInputChange('email', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-4">
                     <Button 
                       type="submit" 
                       variant="golden" 
                       size="lg" 
-                      className="w-full"
+                        className="flex-1"
                       loading={loading}
                     >
                       <Send className="w-5 h-5 mr-2" />
                       Get Hajj Quote
                     </Button>
+                      <Button 
+                        type="button"
+                        variant="outlineGolden" 
+                        size="lg" 
+                        className="flex-1"
+                        onClick={() => handleWhatsAppClick('hajj')}
+                      >
+                        <MessageCircle className="w-5 h-5 mr-2" />
+                        WhatsApp
+                      </Button>
+                      <Button 
+                        type="button"
+                        variant="outlineGolden" 
+                        size="lg" 
+                        className="flex-1"
+                        onClick={() => handleEmailClick('hajj')}
+                      >
+                        <Mail className="w-5 h-5 mr-2" />
+                        Email
+                      </Button>
+                    </div>
                   </form>
                 </TabsContent>
 
+                {/* Umrah Tab */}
                 <TabsContent value="umrah" className="space-y-6">
-                  <form onSubmit={(e) => handleSubmit(e, 'Umrah')} className="space-y-6">
+                  <form onSubmit={(e) => handleSubmit(e, 'umrah')} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <Label htmlFor="umrah-duration" className="text-gray-700 font-semibold">Duration</Label>
-                        <Select value={formData.duration} onValueChange={(value) => handleInputChange('duration', value)}>
-                          <SelectTrigger className="form-input">
-                            <SelectValue placeholder="Select duration" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="7days">7 Days - PKR 85,000</SelectItem>
-                            <SelectItem value="10days">10 Days - PKR 120,000</SelectItem>
-                            <SelectItem value="14days">14 Days - PKR 160,000</SelectItem>
-                            <SelectItem value="21days">21 Days - PKR 220,000</SelectItem>
-                          </SelectContent>
-                        </Select>
+                        <Label htmlFor="umrah-days" className="text-gray-700 font-semibold">Duration (Days)</Label>
+                        <Input 
+                          type="number" 
+                          placeholder="Enter number of days" 
+                          min="1" 
+                          max="30"
+                          value={formData.umrahDays}
+                          onChange={(e) => handleInputChange('umrahDays', e.target.value)}
+                          className="form-input"
+                        />
                       </div>
                       <div>
                         <Label htmlFor="umrah-date" className="text-gray-700 font-semibold">Preferred Date</Label>
                         <Input 
                           type="date" 
-                          value={formData.travelDate}
-                          onChange={(e) => handleInputChange('travelDate', e.target.value)}
+                          value={formData.umrahDate}
+                          onChange={(e) => handleInputChange('umrahDate', e.target.value)}
                           className="form-input"
                         />
+                      </div>
+                      <div>
+                        <Label htmlFor="hotel-category" className="text-gray-700 font-semibold">Hotel Category</Label>
+                        <Select value={formData.hotelCategory} onValueChange={(value) => handleInputChange('hotelCategory', value)}>
+                          <SelectTrigger className="form-input">
+                            <SelectValue placeholder="Select category" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="economy">Economy Hotel</SelectItem>
+                            <SelectItem value="3star">3 Star - Walking Distance</SelectItem>
+                            <SelectItem value="4star">4 Star - 5 Min to Haram</SelectItem>
+                            <SelectItem value="5star">5 Star - Adjacent to Haram</SelectItem>
+                          </SelectContent>
+                        </Select>
                       </div>
                       <div>
                         <Label htmlFor="travelers" className="text-gray-700 font-semibold">Number of Travelers</Label>
@@ -238,35 +421,81 @@ const BookingSection = () => {
                           className="form-input"
                         />
                       </div>
+                    </div>
+                    
+                    {/* Client Information */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-gray-200">
                       <div>
-                        <Label htmlFor="hotel-category" className="text-gray-700 font-semibold">Hotel Category</Label>
-                        <Select value={formData.hotelCategory} onValueChange={(value) => handleInputChange('hotelCategory', value)}>
-                          <SelectTrigger className="form-input">
-                            <SelectValue placeholder="Select category" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="3star">3 Star - Walking Distance</SelectItem>
-                            <SelectItem value="4star">4 Star - 5 Min to Haram</SelectItem>
-                            <SelectItem value="5star">5 Star - Adjacent to Haram</SelectItem>
-                          </SelectContent>
-                        </Select>
+                        <Label htmlFor="client-name" className="text-gray-700 font-semibold">Client Name *</Label>
+                        <Input 
+                          placeholder="Your full name" 
+                          value={formData.clientName}
+                          onChange={(e) => handleInputChange('clientName', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="contact-number" className="text-gray-700 font-semibold">Contact Number *</Label>
+                        <Input 
+                          placeholder="+92 300 1234567" 
+                          value={formData.contactNumber}
+                          onChange={(e) => handleInputChange('contactNumber', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="email" className="text-gray-700 font-semibold">Email Address *</Label>
+                        <Input 
+                          type="email"
+                          placeholder="your@email.com" 
+                          value={formData.email}
+                          onChange={(e) => handleInputChange('email', e.target.value)}
+                          className="form-input"
+                          required
+                        />
                       </div>
                     </div>
+
+                    <div className="flex flex-col sm:flex-row gap-4">
                     <Button 
                       type="submit" 
                       variant="golden" 
                       size="lg" 
-                      className="w-full"
+                        className="flex-1"
                       loading={loading}
                     >
                       <Send className="w-5 h-5 mr-2" />
                       Get Umrah Quote
                     </Button>
+                      <Button 
+                        type="button"
+                        variant="outlineGolden" 
+                        size="lg" 
+                        className="flex-1"
+                        onClick={() => handleWhatsAppClick('umrah')}
+                      >
+                        <MessageCircle className="w-5 h-5 mr-2" />
+                        WhatsApp
+                      </Button>
+                      <Button 
+                        type="button"
+                        variant="outlineGolden" 
+                        size="lg" 
+                        className="flex-1"
+                        onClick={() => handleEmailClick('umrah')}
+                      >
+                        <Mail className="w-5 h-5 mr-2" />
+                        Email
+                      </Button>
+                    </div>
                   </form>
                 </TabsContent>
 
+                {/* Flights Tab */}
                 <TabsContent value="flights" className="space-y-6">
-                  <form onSubmit={(e) => handleSubmit(e, 'Flight')} className="space-y-6">
+                  <form onSubmit={(e) => handleSubmit(e, 'flights')} className="space-y-6">
                     <div className="flex justify-center mb-6">
                       <div className="flex bg-gray-100 rounded-lg p-1">
                         <button
@@ -346,52 +575,230 @@ const BookingSection = () => {
                         />
                       </div>
                     </div>
+                    
+                    {/* Client Information */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-gray-200">
+                      <div>
+                        <Label htmlFor="client-name" className="text-gray-700 font-semibold">Client Name *</Label>
+                        <Input 
+                          placeholder="Your full name" 
+                          value={formData.clientName}
+                          onChange={(e) => handleInputChange('clientName', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="contact-number" className="text-gray-700 font-semibold">Contact Number *</Label>
+                        <Input 
+                          placeholder="+92 300 1234567" 
+                          value={formData.contactNumber}
+                          onChange={(e) => handleInputChange('contactNumber', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="email" className="text-gray-700 font-semibold">Email Address *</Label>
+                        <Input 
+                          type="email"
+                          placeholder="your@email.com" 
+                          value={formData.email}
+                          onChange={(e) => handleInputChange('email', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-4">
                     <Button 
                       type="submit" 
                       variant="default" 
                       size="lg" 
-                      className="w-full"
+                        className="flex-1"
                       loading={loading}
                     >
                       <Plane className="w-5 h-5 mr-2" />
                       Search Flights
                     </Button>
+                      <Button 
+                        type="button"
+                        variant="outlineGolden" 
+                        size="lg" 
+                        className="flex-1"
+                        onClick={() => handleWhatsAppClick('flights')}
+                      >
+                        <MessageCircle className="w-5 h-5 mr-2" />
+                        WhatsApp
+                      </Button>
+                      <Button 
+                        type="button"
+                        variant="outlineGolden" 
+                        size="lg" 
+                        className="flex-1"
+                        onClick={() => handleEmailClick('flights')}
+                      >
+                        <Mail className="w-5 h-5 mr-2" />
+                        Email
+                      </Button>
+                    </div>
                   </form>
                 </TabsContent>
 
-                <TabsContent value="tours" className="space-y-6">
-                  <form onSubmit={(e) => handleSubmit(e, 'Tour')} className="space-y-6">
+                {/* Visit Visa Tab */}
+                <TabsContent value="visa" className="space-y-6">
+                  <form onSubmit={(e) => handleSubmit(e, 'visa')} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <Label htmlFor="destination" className="text-gray-700 font-semibold">Destination</Label>
-                        <Select value={formData.destination} onValueChange={(value) => handleInputChange('destination', value)}>
+                        <Label htmlFor="visa-country" className="text-gray-700 font-semibold">Country</Label>
+                        <Select value={formData.visaCountry} onValueChange={(value) => handleInputChange('visaCountry', value)}>
                           <SelectTrigger className="form-input">
-                            <SelectValue placeholder="Select destination" />
+                            <SelectValue placeholder="Select country" />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="malaysia">Malaysia - PKR 85,000</SelectItem>
-                            <SelectItem value="singapore">Singapore - PKR 95,000</SelectItem>
-                            <SelectItem value="thailand">Thailand - PKR 75,000</SelectItem>
-                            <SelectItem value="combined">Malaysia + Singapore - PKR 150,000</SelectItem>
+                            <SelectItem value="usa">United States</SelectItem>
+                            <SelectItem value="canada">Canada</SelectItem>
+                            <SelectItem value="uk">United Kingdom</SelectItem>
+                            <SelectItem value="germany">Germany</SelectItem>
+                            <SelectItem value="france">France</SelectItem>
+                            <SelectItem value="italy">Italy</SelectItem>
+                            <SelectItem value="spain">Spain</SelectItem>
+                            <SelectItem value="netherlands">Netherlands</SelectItem>
+                            <SelectItem value="australia">Australia</SelectItem>
+                            <SelectItem value="malaysia">Malaysia</SelectItem>
+                            <SelectItem value="china">China</SelectItem>
+                            <SelectItem value="turkey">Turkey</SelectItem>
+                            <SelectItem value="uae">UAE</SelectItem>
+                            <SelectItem value="saudi">Saudi Arabia</SelectItem>
+                            <SelectItem value="japan">Japan</SelectItem>
+                            <SelectItem value="south-korea">South Korea</SelectItem>
+                            <SelectItem value="singapore">Singapore</SelectItem>
+                            <SelectItem value="thailand">Thailand</SelectItem>
+                            <SelectItem value="other">Other</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
                       <div>
-                        <Label htmlFor="duration" className="text-gray-700 font-semibold">Duration</Label>
-                        <Select value={formData.duration} onValueChange={(value) => handleInputChange('duration', value)}>
-                          <SelectTrigger className="form-input">
-                            <SelectValue placeholder="Select duration" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="3days">3 Days 2 Nights</SelectItem>
-                            <SelectItem value="5days">5 Days 4 Nights</SelectItem>
-                            <SelectItem value="7days">7 Days 6 Nights</SelectItem>
-                            <SelectItem value="10days">10 Days 9 Nights</SelectItem>
-                          </SelectContent>
-                        </Select>
+                        <Label htmlFor="visa-travelers" className="text-gray-700 font-semibold">Number of Travelers</Label>
+                        <Input 
+                          type="number" 
+                          placeholder="1" 
+                          min="1" 
+                          max="10"
+                          value={formData.travelers}
+                          onChange={(e) => handleInputChange('travelers', e.target.value)}
+                          className="form-input"
+                        />
                       </div>
                       <div>
-                        <Label htmlFor="travelers" className="text-gray-700 font-semibold">Number of Travelers</Label>
+                        <Label htmlFor="visa-travel-date" className="text-gray-700 font-semibold">Intended Travel Date</Label>
+                        <Input 
+                          type="date" 
+                          value={formData.visaTravelDate}
+                          onChange={(e) => handleInputChange('visaTravelDate', e.target.value)}
+                          className="form-input"
+                        />
+                      </div>
+                    </div>
+                    
+                    {/* Client Information */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-gray-200">
+                      <div>
+                        <Label htmlFor="client-name" className="text-gray-700 font-semibold">Client Name *</Label>
+                        <Input 
+                          placeholder="Your full name" 
+                          value={formData.clientName}
+                          onChange={(e) => handleInputChange('clientName', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="contact-number" className="text-gray-700 font-semibold">Contact Number *</Label>
+                        <Input 
+                          placeholder="+92 300 1234567" 
+                          value={formData.contactNumber}
+                          onChange={(e) => handleInputChange('contactNumber', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="email" className="text-gray-700 font-semibold">Email Address *</Label>
+                        <Input 
+                          type="email"
+                          placeholder="your@email.com" 
+                          value={formData.email}
+                          onChange={(e) => handleInputChange('email', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-4">
+                      <Button 
+                        type="submit" 
+                        variant="default" 
+                        size="lg" 
+                        className="flex-1"
+                        loading={loading}
+                      >
+                        <Globe className="w-5 h-5 mr-2" />
+                        Get Visa Quote
+                      </Button>
+                      <Button 
+                        type="button"
+                        variant="outlineGolden" 
+                        size="lg" 
+                        className="flex-1"
+                        onClick={() => handleWhatsAppClick('visa')}
+                      >
+                        <MessageCircle className="w-5 h-5 mr-2" />
+                        WhatsApp
+                      </Button>
+                      <Button 
+                        type="button"
+                        variant="outlineGolden" 
+                        size="lg" 
+                        className="flex-1"
+                        onClick={() => handleEmailClick('visa')}
+                      >
+                        <Mail className="w-5 h-5 mr-2" />
+                        Email
+                      </Button>
+                    </div>
+                  </form>
+                </TabsContent>
+
+                {/* Tours Tab */}
+                <TabsContent value="tours" className="space-y-6">
+                  <form onSubmit={(e) => handleSubmit(e, 'tours')} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <Label htmlFor="tour-destination" className="text-gray-700 font-semibold">Destination</Label>
+                        <Input 
+                          placeholder="Enter destination (e.g., Malaysia, Singapore, Thailand)" 
+                          value={formData.tourDestination}
+                          onChange={(e) => handleInputChange('tourDestination', e.target.value)}
+                          className="form-input"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="tour-days" className="text-gray-700 font-semibold">Duration (Days)</Label>
+                        <Input 
+                          type="number" 
+                          placeholder="Enter number of days" 
+                          min="1" 
+                          max="30"
+                          value={formData.tourDays}
+                          onChange={(e) => handleInputChange('tourDays', e.target.value)}
+                          className="form-input"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="tour-travelers" className="text-gray-700 font-semibold">Number of Travelers</Label>
                         <Input 
                           type="number" 
                           placeholder="2" 
@@ -403,62 +810,217 @@ const BookingSection = () => {
                         />
                       </div>
                       <div>
-                        <Label htmlFor="travel-date" className="text-gray-700 font-semibold">Travel Date</Label>
+                        <Label htmlFor="tour-date" className="text-gray-700 font-semibold">Travel Date</Label>
                         <Input 
                           type="date" 
-                          value={formData.travelDate}
-                          onChange={(e) => handleInputChange('travelDate', e.target.value)}
+                          value={formData.tourDate}
+                          onChange={(e) => handleInputChange('tourDate', e.target.value)}
                           className="form-input"
                         />
                       </div>
                     </div>
+                    
+                    {/* Client Information */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-gray-200">
+                      <div>
+                        <Label htmlFor="client-name" className="text-gray-700 font-semibold">Client Name *</Label>
+                        <Input 
+                          placeholder="Your full name" 
+                          value={formData.clientName}
+                          onChange={(e) => handleInputChange('clientName', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="contact-number" className="text-gray-700 font-semibold">Contact Number *</Label>
+                        <Input 
+                          placeholder="+92 300 1234567" 
+                          value={formData.contactNumber}
+                          onChange={(e) => handleInputChange('contactNumber', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="email" className="text-gray-700 font-semibold">Email Address *</Label>
+                        <Input 
+                          type="email"
+                          placeholder="your@email.com" 
+                          value={formData.email}
+                          onChange={(e) => handleInputChange('email', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-4">
                     <Button 
                       type="submit" 
                       variant="default" 
                       size="lg" 
-                      className="w-full"
+                        className="flex-1"
                       loading={loading}
                     >
                       <MapPin className="w-5 h-5 mr-2" />
                       Get Tour Quote
                     </Button>
+                      <Button 
+                        type="button"
+                        variant="outlineGolden" 
+                        size="lg" 
+                        className="flex-1"
+                        onClick={() => handleWhatsAppClick('tours')}
+                      >
+                        <MessageCircle className="w-5 h-5 mr-2" />
+                        WhatsApp
+                      </Button>
+                      <Button 
+                        type="button"
+                        variant="outlineGolden" 
+                        size="lg" 
+                        className="flex-1"
+                        onClick={() => handleEmailClick('tours')}
+                      >
+                        <Mail className="w-5 h-5 mr-2" />
+                        Email
+                      </Button>
+                    </div>
                   </form>
                 </TabsContent>
-              </Tabs>
 
-              {/* Quick Contact Section */}
-              <div className="mt-8 pt-8 border-t border-gray-200">
-                <div className="text-center mb-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Need Immediate Assistance?</h3>
-                  <p className="text-gray-600">Our travel experts are available 24/7 to help you</p>
+                {/* Study Abroad Tab */}
+                <TabsContent value="study" className="space-y-6">
+                  <form onSubmit={(e) => handleSubmit(e, 'study')} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <Label htmlFor="student-name" className="text-gray-700 font-semibold">Student Name *</Label>
+                        <Input 
+                          placeholder="Full name of the student" 
+                          value={formData.studentName}
+                          onChange={(e) => handleInputChange('studentName', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="study-country" className="text-gray-700 font-semibold">Country *</Label>
+                        <Select value={formData.studyCountry} onValueChange={(value) => handleInputChange('studyCountry', value)}>
+                          <SelectTrigger className="form-input">
+                            <SelectValue placeholder="Select country" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="usa">United States</SelectItem>
+                            <SelectItem value="canada">Canada</SelectItem>
+                            <SelectItem value="uk">United Kingdom</SelectItem>
+                            <SelectItem value="germany">Germany</SelectItem>
+                            <SelectItem value="france">France</SelectItem>
+                            <SelectItem value="italy">Italy</SelectItem>
+                            <SelectItem value="spain">Spain</SelectItem>
+                            <SelectItem value="netherlands">Netherlands</SelectItem>
+                            <SelectItem value="australia">Australia</SelectItem>
+                            <SelectItem value="malaysia">Malaysia</SelectItem>
+                            <SelectItem value="china">China</SelectItem>
+                            <SelectItem value="turkey">Turkey</SelectItem>
+                            <SelectItem value="uae">UAE</SelectItem>
+                            <SelectItem value="japan">Japan</SelectItem>
+                            <SelectItem value="south-korea">South Korea</SelectItem>
+                            <SelectItem value="singapore">Singapore</SelectItem>
+                            <SelectItem value="other">Other</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label htmlFor="last-qualification" className="text-gray-700 font-semibold">Last Qualification *</Label>
+                        <Select value={formData.lastQualification} onValueChange={(value) => handleInputChange('lastQualification', value)}>
+                          <SelectTrigger className="form-input">
+                            <SelectValue placeholder="Select qualification" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="matric">Matric (10th Grade)</SelectItem>
+                            <SelectItem value="intermediate">Intermediate (12th Grade)</SelectItem>
+                            <SelectItem value="bachelor">Bachelor's Degree</SelectItem>
+                            <SelectItem value="master">Master's Degree</SelectItem>
+                            <SelectItem value="phd">PhD</SelectItem>
+                            <SelectItem value="other">Other</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label htmlFor="study-budget" className="text-gray-700 font-semibold">Your Budget for Study *</Label>
+                        <Select value={formData.studyBudget} onValueChange={(value) => handleInputChange('studyBudget', value)}>
+                          <SelectTrigger className="form-input">
+                            <SelectValue placeholder="Select budget range" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="under-10k">Under $10,000</SelectItem>
+                            <SelectItem value="10k-25k">$10,000 - $25,000</SelectItem>
+                            <SelectItem value="25k-50k">$25,000 - $50,000</SelectItem>
+                            <SelectItem value="50k-100k">$50,000 - $100,000</SelectItem>
+                            <SelectItem value="over-100k">Over $100,000</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label htmlFor="student-contact" className="text-gray-700 font-semibold">Contact Number *</Label>
+                        <Input 
+                          placeholder="+92 300 1234567" 
+                          value={formData.studentContact}
+                          onChange={(e) => handleInputChange('studentContact', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="student-email" className="text-gray-700 font-semibold">Email Address *</Label>
+                        <Input 
+                          type="email"
+                          placeholder="student@email.com" 
+                          value={formData.studentEmail}
+                          onChange={(e) => handleInputChange('studentEmail', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                    <div className="flex flex-col sm:flex-row gap-4">
                   <Button 
-                    variant="outlineGolden" 
-                    className="w-full"
-                    onClick={handleContactClick}
-                  >
-                    <Phone className="w-5 h-5 mr-2" />
-                    Call Us Now
+                        type="submit" 
+                        variant="default" 
+                        size="lg" 
+                        className="flex-1"
+                        loading={loading}
+                      >
+                        <GraduationCap className="w-5 h-5 mr-2" />
+                        Get Study Quote
                   </Button>
                   <Button 
+                        type="button"
                     variant="outlineGolden" 
-                    className="w-full"
-                    onClick={handleWhatsAppClick}
+                        size="lg" 
+                        className="flex-1"
+                        onClick={() => handleWhatsAppClick('study')}
                   >
                     <MessageCircle className="w-5 h-5 mr-2" />
                     WhatsApp
                   </Button>
                   <Button 
+                        type="button"
                     variant="outlineGolden" 
-                    className="w-full"
-                    onClick={handleContactClick}
+                        size="lg" 
+                        className="flex-1"
+                        onClick={() => handleEmailClick('study')}
                   >
                     <Mail className="w-5 h-5 mr-2" />
-                    Email Us
+                        Email
                   </Button>
                 </div>
-              </div>
+                  </form>
+                </TabsContent>
+              </Tabs>
+
             </CardContent>
           </Card>
         </div>
