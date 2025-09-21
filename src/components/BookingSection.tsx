@@ -79,14 +79,14 @@ const BookingSection = () => {
         phone: '+92 333 0221141'
       },
       visa: {
-        whatsapp: 'https://wa.me/923330221142',
+        whatsapp: 'https://wa.me/923300499582',
         email: 'visa@aitravels.com',
-        phone: '+92 333 0221142'
+        phone: '+92 330 0499582'
       },
       tours: {
-        whatsapp: 'https://wa.me/923330221142',
+        whatsapp: 'https://wa.me/923300499582',
         email: 'tours@aitravels.com',
-        phone: '+92 333 0221142'
+        phone: '+92 330 0499582'
       },
       study: {
         whatsapp: 'https://wa.me/923330221140',
@@ -216,7 +216,7 @@ const BookingSection = () => {
                     className="flex items-center space-x-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-yellow-500 data-[state=active]:to-amber-500 data-[state=active]:text-white rounded-lg transition-all duration-300"
                   >
                     <MapPin className="w-4 h-4" />
-                    <span className="hidden sm:inline">Tours</span>
+                    <span className="hidden sm:inline">Visit Visa & Tours</span>
                   </TabsTrigger>
                   <TabsTrigger 
                     value="study" 

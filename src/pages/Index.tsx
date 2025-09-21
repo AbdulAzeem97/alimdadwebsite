@@ -35,7 +35,7 @@ const BusinessHighlights = () => {
     {
       icon: Trophy,
       title: "Industry Leader",
-      value: "15+ Years",
+      value: "20+ Years",
       description: "Leading Hajj & Umrah services in Pakistan",
       color: "from-yellow-500 to-amber-500"
     },

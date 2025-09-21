@@ -313,7 +313,7 @@ const TestimonialsSection = () => {
             </p>
             <div className="flex gap-3 justify-center">
               <a 
-                href="https://www.google.com/search?q=AL+IMDAD+TRAVELS+reviews" 
+                href="https://www.google.com/search?sca_esv=d262380f444288af&sxsrf=AE3TifNmj9PXjpBA-UWKIzIWddeBF87WbA:1758116039829&si=AMgyJEtREmoPL4P1I5IDCfuA8gybfVI2d5Uj7QMwYCZHKDZ-E1g23hWaYNlvqqfgjW8110k74Te9MsODSVeVRSwjfNxTSz6CMIBmLb4GQ1yBBZTo_9xw4DgyLKnKp3P1DdZTNhSN9BOnZxmTkKyl4AsIegbpqF6-w-O5a--lwxa_KAK1yRGJZfs%3D&q=AL+IMDAD+TRAVELS+PVT+LTD+%28BUKHARI+TRAVELS%29+Reviews&sa=X&ved=2ahUKEwjprJzQ9N-PAxWcSvEDHeXOACIQ0bkNegQIHxAE&biw=958&bih=944&dpr=1" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 text-white rounded-lg text-sm font-semibold hover:from-yellow-600 hover:to-amber-600 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl border-2 border-orange-400"

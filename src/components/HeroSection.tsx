@@ -129,7 +129,7 @@ const HeroSection = () => {
           <div className="flex-1 text-center lg:text-left mb-8 lg:mb-0 lg:pr-8 animate-fade-in-up">
             <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 leading-tight">
               <span className="text-yellow-300 drop-shadow-[0_0_30px_rgba(253,224,71,0.8)] font-black tracking-tight">
-                HAJJ 2025
+                HAJJ 2026
               </span>
               <br />
               <span className="text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.5)] font-bold">
@@ -145,7 +145,7 @@ const HeroSection = () => {
               Embark on the <span className="text-yellow-300 font-black">sacred journey</span> with <span className="text-yellow-300 font-black">AL IMDAD TRAVELS</span>
             </p>
             <p className="text-sm md:text-base text-gray-300 font-medium mb-6">
-              Your trusted companion for over 15 years
+              Your trusted companion for over 20 years
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-6">
@@ -156,7 +156,7 @@ const HeroSection = () => {
                 className="shadow-[0_0_30px_rgba(245,158,11,0.6)]"
               >
                 <Crown className="w-5 h-5 mr-2" />
-                Register Now for Hajj 2025
+                Register Now for Hajj 2026
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
               <Button 
@@ -173,11 +173,11 @@ const HeroSection = () => {
             {/* Quick Stats - Enhanced Premium Golden Glow */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center lg:text-left">
               <div className="bg-black/50 backdrop-blur-lg rounded-xl p-3 border border-yellow-400/40 shadow-[0_0_30px_rgba(245,158,11,0.3)] hover:shadow-[0_0_40px_rgba(245,158,11,0.5)] hover:border-yellow-400/60 transition-all duration-500 hover:scale-105 hover:-translate-y-1">
-                <div className="text-2xl font-black text-yellow-300 drop-shadow-[0_0_20px_rgba(253,224,71,0.8)] animate-pulse">15+</div>
+                <div className="text-2xl font-black text-yellow-300 drop-shadow-[0_0_20px_rgba(253,224,71,0.8)] animate-pulse">20+</div>
                 <div className="text-xs text-gray-200 font-medium">Years Experience</div>
               </div>
               <div className="bg-black/50 backdrop-blur-lg rounded-xl p-3 border border-yellow-400/40 shadow-[0_0_30px_rgba(245,158,11,0.3)] hover:shadow-[0_0_40px_rgba(245,158,11,0.5)] hover:border-yellow-400/60 transition-all duration-500 hover:scale-105 hover:-translate-y-1">
-                <div className="text-2xl font-black text-yellow-300 drop-shadow-[0_0_20px_rgba(253,224,71,0.8)] animate-pulse">10K+</div>
+                <div className="text-2xl font-black text-yellow-300 drop-shadow-[0_0_20px_rgba(253,224,71,0.8)] animate-pulse">20K+</div>
                 <div className="text-xs text-gray-200 font-medium">Happy Pilgrims</div>
               </div>
               <div className="bg-black/50 backdrop-blur-lg rounded-xl p-3 border border-yellow-400/40 shadow-[0_0_30px_rgba(245,158,11,0.3)] hover:shadow-[0_0_40px_rgba(245,158,11,0.5)] hover:border-yellow-400/60 transition-all duration-500 hover:scale-105 hover:-translate-y-1">
@@ -209,8 +209,8 @@ const HeroSection = () => {
                 {/* Steps */}
                 <div className="space-y-2 mb-3">
                   {[
-                    { step: "1", text: "Visit alimdadtravels.com" },
-                    { step: "2", text: "Click HAJJ 2025" },
+                    { step: "1", text: "Visit aitravels.com" },
+                    { step: "2", text: "Click HAJJ 2026" },
                     { step: "3", text: "Fill details" },
                     { step: "4", text: "Submit & Start" }
                   ].map((item, i) => (
