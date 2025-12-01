@@ -4,7 +4,7 @@
  * Backend for Hostinger hPanel
  * 
  * This file handles contact form submissions and sends emails
- * to info@kubixcreative.com
+ * to info@aitravels.com
  */
 
 // Enable CORS for cross-origin requests
@@ -106,7 +106,7 @@ if (!empty($errors)) {
 }
 
 // Prepare email content
-$to = 'info@kubixcreative.com';
+$to = 'info@aitravels.com';
 $subject = "🕌 New Contact Form Submission - $name";
 
 // Create HTML email template

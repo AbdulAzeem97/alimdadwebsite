@@ -101,49 +101,111 @@ const BookingSection = () => {
     e.preventDefault();
     setLoading(true);
 
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    try {
+      // Prepare data based on service type
+      let requestData: any = {
+        packageType: serviceType,
+        name: formData.clientName || formData.studentName,
+        email: formData.email || formData.studentEmail,
+        phone: formData.contactNumber || formData.studentContact,
+        travelers: formData.travelers || '1',
+      };
 
-    setLoading(false);
-    
-    const contacts = getDepartmentContacts(serviceType);
-    
-    toast({
-      title: "Quote Request Submitted! 🎉",
-      description: `Your ${serviceType} request has been sent to our ${serviceType} department. We'll contact you within 24 hours.`,
-    });
+      // Add service-specific fields
+      if (serviceType === 'hajj') {
+        requestData.packageName = formData.hajjPackage;
+        requestData.travelDate = formData.hajjYear;
+        requestData.departureCity = formData.departureCity || formData.customCity;
+        requestData.days = formData.hajjDays;
+      } else if (serviceType === 'umrah') {
+        requestData.packageName = `Umrah Package - ${formData.hotelCategory}`;
+        requestData.travelDate = formData.umrahDate;
+        requestData.days = formData.umrahDays;
+        requestData.hotelCategory = formData.hotelCategory;
+      } else if (serviceType === 'flights') {
+        requestData.packageName = `Flight Booking - ${formData.from} to ${formData.to}`;
+        requestData.travelDate = formData.departure;
+        requestData.returnDate = formData.return;
+        requestData.from = formData.from;
+        requestData.to = formData.to;
+        requestData.tripType = formData.tripType;
+      } else if (serviceType === 'visas') {
+        requestData.packageName = `Visa Application - ${formData.visaCountry}`;
+        requestData.travelDate = formData.visaTravelDate;
+        requestData.visaCountry = formData.visaCountry;
+      } else if (serviceType === 'tours') {
+        requestData.packageName = `Tour Package - ${formData.tourDestination}`;
+        requestData.travelDate = formData.tourDate;
+        requestData.days = formData.tourDays;
+        requestData.destination = formData.tourDestination;
+      } else if (serviceType === 'study-abroad') {
+        requestData.packageName = `Study Abroad - ${formData.studyCountry}`;
+        requestData.studyCountry = formData.studyCountry;
+        requestData.lastQualification = formData.lastQualification;
+        requestData.studyBudget = formData.studyBudget;
+      }
 
-    // Reset form
-    setFormData({
-      clientName: '',
-      contactNumber: '',
-      email: '',
-      travelers: '1',
-      hajjPackage: '',
-      hajjYear: '',
-      hajjDays: '',
-      departureCity: '',
-      customCity: '',
-      umrahDays: '',
-      umrahDate: '',
-      hotelCategory: '',
-      from: '',
-      to: '',
-      departure: '',
-      return: '',
-      tripType: 'roundtrip',
-      visaCountry: '',
-      visaTravelDate: '',
-      tourDestination: '',
-      tourDays: '',
-      tourDate: '',
-      studentName: '',
-      studyCountry: '',
-      lastQualification: '',
-      studyBudget: '',
-      studentContact: '',
-      studentEmail: ''
-    });
+      // Send to backend
+      const response = await fetch('https://alimdad.kubixcreative.com/backend/booking-handler.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        toast({
+          title: "Quote Request Submitted! 🎉",
+          description: result.message || `Your ${serviceType} request has been sent. We'll contact you within 24 hours.`,
+        });
+
+        // Reset form
+        setFormData({
+          clientName: '',
+          contactNumber: '',
+          email: '',
+          travelers: '1',
+          hajjPackage: '',
+          hajjYear: '',
+          hajjDays: '',
+          departureCity: '',
+          customCity: '',
+          umrahDays: '',
+          umrahDate: '',
+          hotelCategory: '',
+          from: '',
+          to: '',
+          departure: '',
+          return: '',
+          tripType: 'roundtrip',
+          visaCountry: '',
+          visaTravelDate: '',
+          tourDestination: '',
+          tourDays: '',
+          tourDate: '',
+          studentName: '',
+          studyCountry: '',
+          lastQualification: '',
+          studyBudget: '',
+          studentContact: '',
+          studentEmail: ''
+        });
+      } else {
+        throw new Error(result.message || 'Failed to submit request');
+      }
+    } catch (error: any) {
+      console.error('Error submitting request:', error);
+      toast({
+        title: "Error Submitting Request",
+        description: error.message || "Please try again or contact us directly via phone/WhatsApp.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleWhatsAppClick = (serviceType: string) => {

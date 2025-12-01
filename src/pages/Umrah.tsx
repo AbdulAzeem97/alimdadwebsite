@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Star, Clock, Users, Shield, CheckCircle, MapPin, Calendar, Plane, Moon, ChevronLeft, ChevronRight, X, Phone, Mail, Send } from "lucide-react";
+import { Star, Clock, Users, Shield, CheckCircle, MapPin, Calendar, Plane, Moon, ChevronLeft, ChevronRight, X, Phone, Mail, Send, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 
 // Import your high-quality images
 import makkahImage from "@/assets/hero-mosque.jpg";
@@ -16,16 +16,20 @@ import medinaImage from "@/assets/medina-mosque.jpg";
 import sliderImage3 from "@/assets/kaaba-hajj.jpg";
 
 // Import Umrah package images
-import umraBudgetImage from "@/assets/umrabudget.jpg";
-import umraCrownImage from "@/assets/umracrown.jpg";
-import umraSilverImage from "@/assets/umrasilver.jpg";
-import umraEconomyImage from "@/assets/umraeconomy.jpg";
-import umraStandardImage from "@/assets/umrastandard.jpg";
+import umrah1Image from "@/assets/1.jpeg";
+import umrah2Image from "@/assets/2.jpeg";
+import umrah3Image from "@/assets/3.jpeg";
+import umrah4Image from "@/assets/4.jpeg";
+import umrah5Image from "@/assets/5.jpeg";
 
 const Umrah = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [selectedPackage, setSelectedPackage] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(1);
+  const [imagePosition, setImagePosition] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -54,11 +58,56 @@ const Umrah = () => {
   const handlePackageClick = (pkg) => {
     setSelectedPackage(pkg);
     setIsModalOpen(true);
+    setZoomLevel(1);
+    setImagePosition({ x: 0, y: 0 });
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
     setSelectedPackage(null);
+    setZoomLevel(1);
+    setImagePosition({ x: 0, y: 0 });
+  };
+
+  const handleZoomIn = () => {
+    setZoomLevel(prev => Math.min(prev + 0.25, 3));
+  };
+
+  const handleZoomOut = () => {
+    setZoomLevel(prev => Math.max(prev - 0.25, 0.5));
+  };
+
+  const handleResetZoom = () => {
+    setZoomLevel(1);
+    setImagePosition({ x: 0, y: 0 });
+  };
+
+  const handleMouseDown = (e) => {
+    if (zoomLevel > 1) {
+      setIsDragging(true);
+      setDragStart({ x: e.clientX - imagePosition.x, y: e.clientY - imagePosition.y });
+    }
+  };
+
+  const handleMouseMove = (e) => {
+    if (isDragging && zoomLevel > 1) {
+      setImagePosition({
+        x: e.clientX - dragStart.x,
+        y: e.clientY - dragStart.y
+      });
+    }
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  const handleWheel = (e) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const delta = e.deltaY > 0 ? -0.1 : 0.1;
+      setZoomLevel(prev => Math.max(0.5, Math.min(3, prev + delta)));
+    }
   };
 
   const handleInputChange = (e) => {
@@ -85,11 +134,11 @@ const Umrah = () => {
 
   const packages = [
     {
-      name: "Crown Package",
+      name: "Umrah 1",
       price: "PKR 220,000",
       duration: "15 Days",
       hotel: "5-Star Luxury Hotels",
-      image: umraCrownImage,
+      image: umrah1Image,
       features: [
         "Premium Visa Processing",
         "Business Class Flights",
@@ -102,11 +151,11 @@ const Umrah = () => {
       ]
     },
     {
-      name: "Standard Package",
+      name: "Umrah 2",
       price: "PKR 180,000",
       duration: "12 Days",
       hotel: "4-Star Premium Hotels",
-      image: umraStandardImage,
+      image: umrah2Image,
       features: [
         "Fast Visa Processing",
         "Economy Class Flights",
@@ -119,11 +168,11 @@ const Umrah = () => {
       ]
     },
     {
-      name: "Silver Package",
+      name: "Umrah 3",
       price: "PKR 150,000",
       duration: "10 Days",
       hotel: "3-Star Quality Hotels",
-      image: umraSilverImage,
+      image: umrah3Image,
       features: [
         "Standard Visa Processing",
         "Economy Class Flights",
@@ -136,11 +185,11 @@ const Umrah = () => {
       ]
     },
     {
-      name: "Economy Package",
+      name: "Umrah 4",
       price: "PKR 120,000",
       duration: "8 Days",
       hotel: "Budget Hotels",
-      image: umraEconomyImage,
+      image: umrah4Image,
       features: [
         "Basic Visa Processing",
         "Economy Class Flights",
@@ -153,18 +202,18 @@ const Umrah = () => {
       ]
     },
     {
-      name: "Budget Package",
-      price: "PKR 95,000",
+      name: "Umrah 5",
+      price: "PKR 100,000",
       duration: "7 Days",
       hotel: "Economy Hotels",
-      image: umraBudgetImage,
+      image: umrah5Image,
       features: [
-        "Basic Visa Processing",
+        "Standard Visa Processing",
         "Economy Class Flights",
         "Economy Hotels",
-        "No Meals Included",
-        "Public Transport",
-        "Basic Guide",
+        "Breakfast Included",
+        "Shared Transport",
+        "Group Guide",
         "Essential Tours",
         "Basic Support"
       ]
@@ -263,12 +312,17 @@ const Umrah = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 max-w-7xl mx-auto">
             {packages.map((pkg, index) => (
               <Card 
                 key={index} 
-                className="relative overflow-hidden group hover:shadow-2xl transition-all duration-500 border-0 shadow-lg hover:scale-105 bg-transparent cursor-pointer"
-                onClick={() => handlePackageClick(pkg)}
+                className="relative overflow-hidden group hover:shadow-2xl transition-all duration-500 border-0 shadow-lg hover:scale-105 bg-transparent"
+                onClick={(e) => {
+                  // Only open modal if clicking on the card itself, not on buttons
+                  if (e.target === e.currentTarget || e.target.closest('.package-image-container')) {
+                    handlePackageClick(pkg);
+                  }
+                }}
               >
                 {index === 0 && (
                   <div className="absolute top-4 right-4 bg-gradient-to-r from-accent to-primary text-white px-4 py-2 rounded-full text-sm font-bold z-20 shadow-lg">
@@ -276,29 +330,50 @@ const Umrah = () => {
                   </div>
                 )}
                 
-                {/* Package Image - Complete Picture */}
-                <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+                {/* Package Image - Complete Picture - Larger Size */}
+                <div className="relative aspect-[3/4] sm:aspect-[4/5] overflow-hidden rounded-lg package-image-container">
                   <img 
                     src={pkg.image} 
                     alt={pkg.name}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                   />
                   
                   {/* Gradient Overlay for Better Text Readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
                   
                   {/* Package Name Overlay */}
-                  <div className="absolute bottom-4 left-4 right-4">
+                  <div className="absolute bottom-20 left-4 right-4">
                     <h3 className="text-white text-2xl font-bold drop-shadow-2xl mb-1">{pkg.name}</h3>
                     <div className="text-white/95 text-sm font-medium drop-shadow-lg">{pkg.hotel}</div>
                   </div>
                   
-                  {/* Book Now Button Overlay - Enhanced Hover Effect */}
-                  <div className="absolute bottom-4 right-4">
+                  {/* Preview Button - Always Visible */}
+                  <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-2 z-30">
                     <Button 
-                      variant={index === 0 ? "golden" : "outline"} 
+                      variant="golden" 
+                      size="lg"
+                      className="w-full font-bold shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 z-30 relative"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log('Preview button clicked for:', pkg.name);
+                        handlePackageClick(pkg);
+                      }}
+                    >
+                      <Star className="w-5 h-5 mr-2" />
+                      Preview Package
+                    </Button>
+                    
+                    {/* Book Now Button */}
+                    <Button 
+                      variant="outline" 
                       size="sm"
-                      className="bg-white/25 backdrop-blur-md border-white/40 text-white hover:bg-white hover:text-primary shadow-lg font-semibold group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-300"
+                      className="w-full bg-white/25 backdrop-blur-md border-white/40 text-white hover:bg-white hover:text-primary shadow-lg font-semibold"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setFormData(prev => ({ ...prev, package: pkg.name }));
+                        document.getElementById('query-form')?.scrollIntoView({ behavior: 'smooth' });
+                      }}
                     >
                       <Moon className="w-4 h-4 mr-2" />
                       Book Now
@@ -681,98 +756,139 @@ const Umrah = () => {
 
       {/* Package Modal */}
       {isModalOpen && selectedPackage && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="relative">
-              {/* Close Button */}
+        <div 
+          className="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4"
+          onClick={closeModal}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseUp}
+          onWheel={handleWheel}
+        >
+          <div 
+            className="bg-white rounded-lg sm:rounded-2xl max-w-7xl w-full h-full sm:h-[95vh] max-h-[95vh] overflow-hidden relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute top-2 right-2 sm:top-4 sm:right-4 z-20 bg-white/90 hover:bg-white shadow-lg"
+              onClick={closeModal}
+            >
+              <X className="w-5 h-5 sm:w-6 sm:h-6" />
+            </Button>
+
+            {/* Zoom Controls */}
+            <div className="absolute top-2 left-2 sm:top-4 sm:left-4 z-20 flex flex-row sm:flex-col gap-1 sm:gap-2 bg-white/90 backdrop-blur-md rounded-lg p-1 sm:p-2 shadow-lg">
               <Button
                 variant="ghost"
                 size="icon"
-                className="absolute top-4 right-4 z-10 bg-white/90 hover:bg-white"
-                onClick={closeModal}
+                onClick={handleZoomIn}
+                className="hover:bg-yellow-100 h-8 w-8 sm:h-10 sm:w-10"
+                title="Zoom In"
               >
-                <X className="w-6 h-6" />
+                <ZoomIn className="w-4 h-4 sm:w-5 sm:h-5" />
               </Button>
-              
-              {/* Modal Content - Full Image Only */}
-              <div className="relative">
-                {/* Full Image */}
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleZoomOut}
+                className="hover:bg-yellow-100 h-8 w-8 sm:h-10 sm:w-10"
+                title="Zoom Out"
+              >
+                <ZoomOut className="w-4 h-4 sm:w-5 sm:h-5" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleResetZoom}
+                className="hover:bg-yellow-100 h-8 w-8 sm:h-10 sm:w-10"
+                title="Reset Zoom"
+              >
+                <Maximize2 className="w-4 h-4 sm:w-5 sm:h-5" />
+              </Button>
+              <div className="text-xs text-center text-gray-600 px-1 sm:px-2 py-1 border-t hidden sm:block">
+                {Math.round(zoomLevel * 100)}%
+              </div>
+            </div>
+            
+            {/* Modal Content - Full Image with Zoom */}
+            <div className="relative w-full h-full sm:h-[95vh] overflow-auto bg-gray-100">
+              {/* Image Container with Zoom */}
+              <div 
+                className="absolute inset-0 flex items-center justify-center cursor-move min-h-full"
+                onMouseDown={handleMouseDown}
+                onTouchStart={(e) => {
+                  if (zoomLevel > 1) {
+                    setIsDragging(true);
+                    const touch = e.touches[0];
+                    setDragStart({ x: touch.clientX - imagePosition.x, y: touch.clientY - imagePosition.y });
+                  }
+                }}
+                onTouchMove={(e) => {
+                  if (isDragging && zoomLevel > 1) {
+                    const touch = e.touches[0];
+                    setImagePosition({
+                      x: touch.clientX - dragStart.x,
+                      y: touch.clientY - dragStart.y
+                    });
+                  }
+                }}
+                onTouchEnd={handleMouseUp}
+                style={{
+                  transform: `translate(${imagePosition.x}px, ${imagePosition.y}px) scale(${zoomLevel})`,
+                  transition: isDragging ? 'none' : 'transform 0.3s ease-out',
+                  minHeight: '100%',
+                  padding: '1rem'
+                }}
+              >
                 <img
                   src={selectedPackage.image}
                   alt={selectedPackage.name}
-                  className="w-full h-auto max-h-[80vh] object-contain rounded-2xl"
+                  className="max-w-full max-h-full object-contain select-none"
+                  draggable={false}
+                  style={{
+                    userSelect: 'none',
+                    pointerEvents: 'none'
+                  }}
                 />
-                
-                {/* Overlay Information */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent rounded-2xl"></div>
-                
-                {/* Package Info Overlay */}
-                <div className="absolute bottom-6 left-6 right-6">
-                  <div className="space-y-4">
-                    {/* Package Name */}
-                    <h3 className="text-white text-4xl font-bold drop-shadow-2xl">
-                      {selectedPackage.name}
-                    </h3>
-                    
-                    {/* Duration Only */}
-                    <div className="flex justify-start">
-                      <Badge className="bg-primary text-primary-foreground px-4 py-2 text-xl font-bold">
-                        {selectedPackage.duration}
-                      </Badge>
-                    </div>
-                    
-                    {/* Package Features */}
-                    <div className="space-y-2">
-                      <h4 className="text-white text-xl font-semibold drop-shadow-2xl">Package Features:</h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {selectedPackage.features.map((feature, index) => (
-                          <div key={index} className="flex items-center space-x-2">
-                            <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 drop-shadow-lg" />
-                            <span className="text-white text-sm font-medium drop-shadow-lg">{feature}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    {/* Action Buttons */}
-                    <div className="space-y-3 pt-4">
-                      <Button 
-                        variant="golden" 
-                        size="lg" 
-                        className="w-full text-lg font-bold"
-                        onClick={() => {
-                          setFormData(prev => ({ ...prev, package: selectedPackage.name }));
-                          closeModal();
-                        // Scroll to form section
-                        document.getElementById('query-form')?.scrollIntoView({ behavior: 'smooth' });
-                        }}
-                      >
-                        <Moon className="w-5 h-5 mr-2" />
-                        Book This Package
-                      </Button>
-                      
-                      <div className="grid grid-cols-2 gap-3">
-                        <Button 
-                          variant="outline" 
-                          size="lg"
-                          className="bg-white/20 backdrop-blur-md border-white/40 text-white hover:bg-white hover:text-primary"
-                          onClick={() => window.open('tel:+923300499575')}
-                        >
-                          <Phone className="w-4 h-4 mr-2" />
-                          Call Now
-                        </Button>
-                        <Button 
-                          variant="outline" 
-                          size="lg"
-                          className="bg-white/20 backdrop-blur-md border-white/40 text-white hover:bg-white hover:text-primary"
-                          onClick={() => window.open('mailto:info@aitravels.com')}
-                        >
-                          <Mail className="w-4 h-4 mr-2" />
-                          Email
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
+              </div>
+              
+              {/* Action Buttons - Responsive Overlay */}
+              <div className="absolute bottom-2 sm:bottom-6 left-1/2 transform -translate-x-1/2 z-10 w-[calc(100%-2rem)] sm:w-auto">
+                <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                  <Button 
+                    variant="golden" 
+                    size="lg" 
+                    className="text-base sm:text-lg font-bold shadow-2xl w-full sm:w-auto"
+                    onClick={() => {
+                      setFormData(prev => ({ ...prev, package: selectedPackage.name }));
+                      closeModal();
+                      document.getElementById('query-form')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                  >
+                    <Moon className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
+                    Book This Package
+                  </Button>
+                  
+                  <Button 
+                    variant="outline" 
+                    size="lg"
+                    className="bg-white/90 backdrop-blur-md border-white text-gray-900 hover:bg-white shadow-2xl w-full sm:w-auto text-sm sm:text-base"
+                    onClick={() => window.open('tel:+923300499575')}
+                  >
+                    <Phone className="w-4 h-4 mr-2" />
+                    Call Now
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="lg"
+                    className="bg-white/90 backdrop-blur-md border-white text-gray-900 hover:bg-white shadow-2xl w-full sm:w-auto text-sm sm:text-base"
+                    onClick={() => window.open('mailto:info@aitravels.com')}
+                  >
+                    <Mail className="w-4 h-4 mr-2" />
+                    Email
+                  </Button>
                 </div>
               </div>
             </div>

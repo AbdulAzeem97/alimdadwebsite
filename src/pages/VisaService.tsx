@@ -11,27 +11,10 @@ import {
   ThumbsUp, Headphones, ShieldCheck, Clock4, DollarSign, MapPinIcon,
   PlaneTakeoff, CalendarCheck, UserCheck, FileCheck, Send
 } from "lucide-react";
-
-
-// Mock flag components - replace with actual flag SVGs
-const UsFlag = () => <div className="w-full h-full bg-red-500 flex items-center justify-center text-white text-xs font-bold">US</div>;
-const UkFlag = () => <div className="w-full h-full bg-blue-500 flex items-center justify-center text-white text-xs font-bold">UK</div>;
-const CaFlag = () => <div className="w-full h-full bg-red-600 flex items-center justify-center text-white text-xs font-bold">CA</div>;
-const AuFlag = () => <div className="w-full h-full bg-blue-600 flex items-center justify-center text-white text-xs font-bold">AU</div>;
-const DeFlag = () => <div className="w-full h-full bg-black flex items-center justify-center text-white text-xs font-bold">DE</div>;
-const FrFlag = () => <div className="w-full h-full bg-blue-700 flex items-center justify-center text-white text-xs font-bold">FR</div>;
-const ItFlag = () => <div className="w-full h-full bg-green-600 flex items-center justify-center text-white text-xs font-bold">IT</div>;
-const EsFlag = () => <div className="w-full h-full bg-red-600 flex items-center justify-center text-white text-xs font-bold">ES</div>;
-const NlFlag = () => <div className="w-full h-full bg-orange-500 flex items-center justify-center text-white text-xs font-bold">NL</div>;
-const ChFlag = () => <div className="w-full h-full bg-red-700 flex items-center justify-center text-white text-xs font-bold">CH</div>;
-const JpFlag = () => <div className="w-full h-full bg-white flex items-center justify-center text-orange-600 text-xs font-bold border">JP</div>;
-const KrFlag = () => <div className="w-full h-full bg-white flex items-center justify-center text-gray-600 text-xs font-bold border">KR</div>;
-const CnFlag = () => <div className="w-full h-full bg-red-600 flex items-center justify-center text-yellow-400 text-xs font-bold">CN</div>;
-const SgFlag = () => <div className="w-full h-full bg-red-500 flex items-center justify-center text-white text-xs font-bold">SG</div>;
-const MyFlag = () => <div className="w-full h-full bg-blue-600 flex items-center justify-center text-white text-xs font-bold">MY</div>;
-const ThFlag = () => <div className="w-full h-full bg-red-600 flex items-center justify-center text-white text-xs font-bold">TH</div>;
-const TrFlag = () => <div className="w-full h-full bg-red-600 flex items-center justify-center text-white text-xs font-bold">TR</div>;
-const AeFlag = () => <div className="w-full h-full bg-green-600 flex items-center justify-center text-white text-xs font-bold">AE</div>;
+import { 
+  UsFlag, UkFlag, CaFlag, AuFlag, DeFlag, FrFlag, ItFlag, ThFlag, MyFlag, 
+  SgFlag, SaFlag, AtFlag, ArFlag, AzFlag, BeFlag, JpFlag, CnFlag, TrFlag, AeFlag
+} from "./flags";
 
 // Background images for slider
 const heroImages = [
@@ -140,7 +123,7 @@ const testimonials = [
 ];
 
 const quickStats = [
-  { number: "15+", label: "Years Experience", icon: Award },
+  { number: "20+", label: "Years Experience", icon: Award },
   { number: "99%", label: "Success Rate", icon: TrendingUp },
   { number: "5000+", label: "Happy Clients", icon: Users2 },
   { number: "30+", label: "Countries", icon: Globe }
@@ -482,6 +465,250 @@ const EnhancedVisaServices = () => {
         </div>
       </section>
 
+      {/* Countries Flags Section */}
+      <section className="py-20 px-4 bg-gradient-to-br from-yellow-700 via-amber-800 to-yellow-900 relative overflow-hidden">
+        <div className="container mx-auto relative z-10">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              We provide visa facilitation for below mentioned countries...
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 max-w-6xl mx-auto">
+            {/* USA */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <UsFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">United States of America</h3>
+            </div>
+
+            {/* UK */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <UkFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">UK - United Kingdom</h3>
+            </div>
+
+            {/* Australia */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <AuFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Australia</h3>
+            </div>
+
+            {/* Canada */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <CaFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Canada</h3>
+            </div>
+
+            {/* Italy */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <ItFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Italy</h3>
+            </div>
+
+            {/* Germany */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <DeFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Germany</h3>
+            </div>
+
+            {/* Turkey */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <TrFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Turkey</h3>
+            </div>
+
+            {/* Thailand */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <ThFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Thailand</h3>
+            </div>
+
+            {/* Malaysia */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <MyFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Malaysia</h3>
+            </div>
+
+            {/* Singapore */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <SgFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Singapore</h3>
+            </div>
+
+            {/* Saudi Arabia */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <SaFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Saudi Arabia</h3>
+            </div>
+
+            {/* Austria */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <AtFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Austria</h3>
+            </div>
+
+            {/* Argentina */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <ArFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Argentina</h3>
+            </div>
+
+            {/* Azerbaijan */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <AzFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Azerbaijan</h3>
+            </div>
+
+            {/* Belgium */}
+            <div className="flex flex-col items-center group">
+              <div className="w-24 h-16 bg-white rounded-xl shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-300 border-4 border-white/20">
+                <BeFlag className="w-full h-full" />
+              </div>
+              <h3 className="text-white font-semibold mt-4 text-center text-sm">Belgium</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Booking Form Section */}
+      <section className="py-20 px-4 bg-gradient-to-br from-yellow-700 via-amber-800 to-yellow-900 relative overflow-hidden">
+        <div className="container mx-auto relative z-10">
+          <div className="max-w-3xl mx-auto">
+            <div className="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl shadow-2xl p-8 md:p-12 border border-amber-200">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 text-center">
+                BOOK YOUR APPOINTMENT WITH OUR VISA EXPERTS!
+              </h2>
+              
+              <form className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-gray-700 font-semibold mb-2">Full Name</label>
+                    <input 
+                      type="text" 
+                      className="w-full px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
+                      placeholder="Enter your full name"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-gray-700 font-semibold mb-2">Contact#</label>
+                    <input 
+                      type="tel" 
+                      className="w-full px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
+                      placeholder="+92 XXX XXX XXXX"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-gray-700 font-semibold mb-2">WhatsApp</label>
+                    <input 
+                      type="tel" 
+                      className="w-full px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
+                      placeholder="+92 XXX XXX XXXX"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-gray-700 font-semibold mb-2">Email Address</label>
+                    <input 
+                      type="email" 
+                      className="w-full px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
+                      placeholder="your.email@example.com"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-gray-700 font-semibold mb-2">Select Country</label>
+                    <select className="w-full px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                      <option>—Please choose an option—</option>
+                      <option>United States</option>
+                      <option>United Kingdom</option>
+                      <option>Canada</option>
+                      <option>Australia</option>
+                      <option>Germany</option>
+                      <option>France</option>
+                      <option>Japan</option>
+                      <option>China</option>
+                      <option>Singapore</option>
+                      <option>Malaysia</option>
+                      <option>Thailand</option>
+                      <option>Turkey</option>
+                      <option>UAE</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-gray-700 font-semibold mb-2">Visa Type</label>
+                    <select className="w-full px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                      <option>—Please choose an option—</option>
+                      <option>Tourist Visa</option>
+                      <option>Business Visa</option>
+                      <option>Student Visa</option>
+                      <option>Work Visa</option>
+                      <option>Transit Visa</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-gray-700 font-semibold mb-2">Urgency</label>
+                    <select className="w-full px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                      <option>—Please choose an option—</option>
+                      <option>Normal (7-15 days)</option>
+                      <option>Express (3-7 days)</option>
+                      <option>Urgent (1-3 days)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-gray-700 font-semibold mb-2">Remarks</label>
+                  <textarea 
+                    rows={4} 
+                    className="w-full px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent resize-none"
+                    placeholder="Enter any additional information or requirements"
+                  />
+                </div>
+
+                <div className="flex justify-center pt-4">
+                  <Button variant="primary" className="px-12 py-4 text-lg">
+                    <Send className="w-5 h-5 mr-2" />
+                    Submit Appointment Request
+                  </Button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Enhanced Services Section */}
       <section id="services" className="py-20 px-4 bg-gradient-to-br from-gray-50 to-gray-100">
         <div className="container mx-auto">
@@ -619,71 +846,77 @@ const EnhancedVisaServices = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
             {filteredCountries.map((country, index) => {
               const FlagComponent = country.flag;
+              // Get country code from country name
+              const getCountryCode = (name) => {
+                const codes = {
+                  "United States": "US",
+                  "United Kingdom": "GB",
+                  "Canada": "CA",
+                  "Australia": "AU",
+                  "Germany": "DE",
+                  "France": "FR",
+                  "Japan": "JP",
+                  "China": "CN",
+                  "Singapore": "SG",
+                  "Malaysia": "MY",
+                  "Thailand": "TH",
+                  "Turkey": "TR",
+                  "UAE": "AE"
+                };
+                return codes[name] || name.substring(0, 2).toUpperCase();
+              };
+              
               return (
                 <Card 
                   key={index} 
-                  className="group hover:scale-105 transition-all duration-300 cursor-pointer overflow-hidden border border-yellow-200 hover:border-yellow-400 shadow-lg hover:shadow-xl"
+                  className="group hover:scale-105 transition-all duration-300 cursor-pointer overflow-hidden border border-yellow-200 hover:border-yellow-400 shadow-lg hover:shadow-xl bg-white"
                 >
-                  <div className="relative">
-                    <div className="h-3 bg-gradient-to-r from-yellow-500 to-amber-500"></div>
-                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  </div>
-                  
                   <div className="p-6">
                     <div className="flex items-center mb-4">
-                      <div className="w-12 h-12 mr-4 rounded-full overflow-hidden shadow-md ring-2 ring-gray-100">
-                        <FlagComponent />
+                      <div className="w-12 h-12 mr-4 flex items-center justify-center bg-gray-100 rounded-lg shadow-sm">
+                        <span className="text-sm font-bold text-gray-700">{getCountryCode(country.name)}</span>
                       </div>
                       <div>
-                        <h3 className="text-lg font-bold text-gray-900">{country.name}</h3>
-                        <p className="text-sm text-gray-500">{country.continent}</p>
+                        <h3 className="text-base font-bold text-gray-900">{country.name}</h3>
+                        <p className="text-xs text-gray-500">{country.continent}</p>
                       </div>
                     </div>
 
-                    <div className="space-y-3 mb-4">
+                    <div className="space-y-2.5 mb-4">
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center">
-                          <Clock4 size={16} className="text-gray-400 mr-2" />
-                          <span className="text-sm text-gray-600">Processing</span>
-                        </div>
-                        <span className="text-sm font-semibold text-gray-900">{country.processingTime}</span>
+                        <span className="text-xs text-gray-600">Processing</span>
+                        <span className="text-xs font-semibold text-gray-900">{country.processingTime}</span>
                       </div>
                       
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center">
-                          <DollarSign size={16} className="text-gray-400 mr-2" />
-                          <span className="text-sm text-gray-600">Price</span>
-                        </div>
-                        <span className="text-sm font-semibold text-gray-900">{country.price}</span>
+                        <span className="text-xs text-gray-600">Price</span>
+                        <span className="text-xs font-semibold text-gray-900">{country.price}</span>
                       </div>
                       
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center">
-                          <ThumbsUp size={16} className="text-gray-400 mr-2" />
-                          <span className="text-sm text-gray-600">Success</span>
-                        </div>
-                        <span className="text-sm font-semibold text-green-600">{country.successRate}</span>
+                        <span className="text-xs text-gray-600">Success</span>
+                        <span className="text-xs font-semibold text-green-600">{country.successRate}</span>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 mb-4">
+                    <div className="flex flex-wrap gap-1.5 mb-4">
                       {country.category.slice(0, 2).map((cat, i) => (
-                        <Badge 
+                        <span 
                           key={i} 
-                          className="bg-yellow-100 text-yellow-800 text-xs"
+                          className="bg-yellow-100 text-yellow-800 text-xs px-2 py-0.5 rounded"
                         >
                           {cat}
-                        </Badge>
+                        </span>
                       ))}
                       {country.category.length > 2 && (
-                        <Badge className="bg-gray-100 text-gray-600 text-xs">
+                        <span className="bg-gray-100 text-gray-600 text-xs px-2 py-0.5 rounded">
                           +{country.category.length - 2} more
-                        </Badge>
+                        </span>
                       )}
                     </div>
 
-                    <Button variant="outline" className="w-full border-yellow-500 text-yellow-600 hover:bg-yellow-500 hover:text-black font-bold group-hover:border-yellow-500">
-                      View Details <ArrowRight size={16} className="ml-2" />
+                    <Button variant="outline" className="w-full border-yellow-500 text-yellow-600 hover:bg-yellow-500 hover:text-white text-sm font-medium">
+                      View Details <ArrowRight size={14} className="ml-1 inline" />
                     </Button>
                   </div>
                 </Card>
@@ -775,10 +1008,22 @@ const EnhancedVisaServices = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row justify-center gap-6 mb-12">
-              <Button variant="secondary" className="px-8 py-4 text-lg bg-white text-yellow-600 hover:bg-gray-100">
+              <Button 
+                variant="secondary" 
+                className="px-8 py-4 text-lg bg-white text-yellow-600 hover:bg-gray-100"
+                onClick={() => window.open('tel:+923300499582', '_self')}
+              >
                 <Phone size={24} className="mr-3" />
-                Call: +92 333 0221141<br />
-                WhatsApp: +92 333 022 1141
+                Call: +92 330 0499582<br />
+                WhatsApp: +92 330 0499582
+              </Button>
+              <Button 
+                variant="glass" 
+                className="px-8 py-4 text-lg"
+                onClick={() => window.open('mailto:visa.tours@aitravels.com', '_self')}
+              >
+                <Mail size={24} className="mr-3" />
+                Email: visa.tours@aitravels.com
               </Button>
               <Button variant="glass" className="px-8 py-4 text-lg">
                 <Send size={24} className="mr-3" />

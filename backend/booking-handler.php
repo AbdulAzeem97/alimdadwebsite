@@ -46,7 +46,7 @@ $packageType = htmlspecialchars(trim($input['packageType'] ?? ''), ENT_QUOTES, '
 $packageName = htmlspecialchars(trim($input['packageName'] ?? ''), ENT_QUOTES, 'UTF-8');
 $packagePrice = htmlspecialchars(trim($input['packagePrice'] ?? ''), ENT_QUOTES, 'UTF-8');
 $travelDate = htmlspecialchars(trim($input['travelDate'] ?? ''), ENT_QUOTES, 'UTF-8');
-$adults = intval($input['adults'] ?? 0);
+$adults = intval($input['adults'] ?? $input['travelers'] ?? 0);
 $children = intval($input['children'] ?? 0);
 $infants = intval($input['infants'] ?? 0);
 $name = htmlspecialchars(trim($input['name'] ?? ''), ENT_QUOTES, 'UTF-8');
@@ -55,6 +55,20 @@ $phone = htmlspecialchars(trim($input['phone'] ?? ''), ENT_QUOTES, 'UTF-8');
 $passportNumber = htmlspecialchars(trim($input['passportNumber'] ?? ''), ENT_QUOTES, 'UTF-8');
 $passportExpiry = htmlspecialchars(trim($input['passportExpiry'] ?? ''), ENT_QUOTES, 'UTF-8');
 $specialRequirements = htmlspecialchars(trim($input['specialRequirements'] ?? ''), ENT_QUOTES, 'UTF-8');
+
+// Additional fields for different service types
+$departureCity = htmlspecialchars(trim($input['departureCity'] ?? ''), ENT_QUOTES, 'UTF-8');
+$days = htmlspecialchars(trim($input['days'] ?? ''), ENT_QUOTES, 'UTF-8');
+$hotelCategory = htmlspecialchars(trim($input['hotelCategory'] ?? ''), ENT_QUOTES, 'UTF-8');
+$from = htmlspecialchars(trim($input['from'] ?? ''), ENT_QUOTES, 'UTF-8');
+$to = htmlspecialchars(trim($input['to'] ?? ''), ENT_QUOTES, 'UTF-8');
+$returnDate = htmlspecialchars(trim($input['returnDate'] ?? ''), ENT_QUOTES, 'UTF-8');
+$tripType = htmlspecialchars(trim($input['tripType'] ?? ''), ENT_QUOTES, 'UTF-8');
+$visaCountry = htmlspecialchars(trim($input['visaCountry'] ?? ''), ENT_QUOTES, 'UTF-8');
+$destination = htmlspecialchars(trim($input['destination'] ?? ''), ENT_QUOTES, 'UTF-8');
+$studyCountry = htmlspecialchars(trim($input['studyCountry'] ?? ''), ENT_QUOTES, 'UTF-8');
+$lastQualification = htmlspecialchars(trim($input['lastQualification'] ?? ''), ENT_QUOTES, 'UTF-8');
+$studyBudget = htmlspecialchars(trim($input['studyBudget'] ?? ''), ENT_QUOTES, 'UTF-8');
 
 // Validate required fields
 $errors = [];
@@ -67,12 +81,13 @@ if (empty($packageName)) {
     $errors[] = 'Package name is required';
 }
 
-if (empty($travelDate)) {
+// Travel date is optional for some services
+if (empty($travelDate) && in_array(strtolower($packageType), ['hajj', 'umrah', 'flights', 'tours', 'visas'])) {
     $errors[] = 'Travel date is required';
 }
 
 if ($adults < 1) {
-    $errors[] = 'At least one adult is required';
+    $errors[] = 'At least one traveler is required';
 }
 
 if (empty($name)) {
@@ -89,12 +104,14 @@ if (empty($phone)) {
     $errors[] = 'Phone number is required';
 }
 
-if (empty($passportNumber)) {
-    $errors[] = 'Passport number is required';
-}
-
-if (empty($passportExpiry)) {
-    $errors[] = 'Passport expiry date is required';
+// Passport fields only required for Hajj and Umrah
+if (in_array(strtolower($packageType), ['hajj', 'umrah'])) {
+    if (empty($passportNumber)) {
+        $errors[] = 'Passport number is required';
+    }
+    if (empty($passportExpiry)) {
+        $errors[] = 'Passport expiry date is required';
+    }
 }
 
 // Check for errors
@@ -119,7 +136,7 @@ if (!empty($packagePrice)) {
 }
 
 // Prepare email content
-$to = 'info@kubixcreative.com';
+$to = 'info@aitravels.com';
 $subject = "🕌 New Booking Request - $packageType - $name";
 
 // Create HTML email template
@@ -296,15 +313,115 @@ $emailBody = "
                 <span class='label'>Phone Number:</span>
                 <span class='value'>$phone</span>
             </div>
+            " . (!empty($passportNumber) ? "
             <div class='field'>
                 <span class='label'>Passport Number:</span>
                 <span class='value'>$passportNumber</span>
             </div>
+            " : "") . "
+            " . (!empty($passportExpiry) ? "
             <div class='field'>
                 <span class='label'>Passport Expiry:</span>
                 <span class='value'>$passportExpiry</span>
             </div>
+            " : "") . "
         </div>
+        
+        " . (!empty($departureCity) ? "
+        <div class='section'>
+            <h3>📍 Travel Details</h3>
+            <div class='field'>
+                <span class='label'>Departure City:</span>
+                <span class='value'>$departureCity</span>
+            </div>
+            " . (!empty($days) ? "
+            <div class='field'>
+                <span class='label'>Duration:</span>
+                <span class='value'>$days days</span>
+            </div>
+            " : "") . "
+            " . (!empty($hotelCategory) ? "
+            <div class='field'>
+                <span class='label'>Hotel Category:</span>
+                <span class='value'>$hotelCategory</span>
+            </div>
+            " : "") . "
+        </div>
+        " : "") . "
+        
+        " . (!empty($from) && !empty($to) ? "
+        <div class='section'>
+            <h3>✈️ Flight Details</h3>
+            <div class='field'>
+                <span class='label'>From:</span>
+                <span class='value'>$from</span>
+            </div>
+            <div class='field'>
+                <span class='label'>To:</span>
+                <span class='value'>$to</span>
+            </div>
+            " . (!empty($returnDate) ? "
+            <div class='field'>
+                <span class='label'>Return Date:</span>
+                <span class='value'>$returnDate</span>
+            </div>
+            " : "") . "
+            " . (!empty($tripType) ? "
+            <div class='field'>
+                <span class='label'>Trip Type:</span>
+                <span class='value'>$tripType</span>
+            </div>
+            " : "") . "
+        </div>
+        " : "") . "
+        
+        " . (!empty($visaCountry) ? "
+        <div class='section'>
+            <h3>🛂 Visa Details</h3>
+            <div class='field'>
+                <span class='label'>Country:</span>
+                <span class='value'>$visaCountry</span>
+            </div>
+        </div>
+        " : "") . "
+        
+        " . (!empty($destination) ? "
+        <div class='section'>
+            <h3>🌍 Tour Details</h3>
+            <div class='field'>
+                <span class='label'>Destination:</span>
+                <span class='value'>$destination</span>
+            </div>
+            " . (!empty($days) ? "
+            <div class='field'>
+                <span class='label'>Duration:</span>
+                <span class='value'>$days days</span>
+            </div>
+            " : "") . "
+        </div>
+        " : "") . "
+        
+        " . (!empty($studyCountry) ? "
+        <div class='section'>
+            <h3>🎓 Study Abroad Details</h3>
+            <div class='field'>
+                <span class='label'>Country:</span>
+                <span class='value'>$studyCountry</span>
+            </div>
+            " . (!empty($lastQualification) ? "
+            <div class='field'>
+                <span class='label'>Last Qualification:</span>
+                <span class='value'>$lastQualification</span>
+            </div>
+            " : "") . "
+            " . (!empty($studyBudget) ? "
+            <div class='field'>
+                <span class='label'>Budget:</span>
+                <span class='value'>$studyBudget</span>
+            </div>
+            " : "") . "
+        </div>
+        " : "") . "
         
         " . (!empty($specialRequirements) ? "
         <div class='highlight'>

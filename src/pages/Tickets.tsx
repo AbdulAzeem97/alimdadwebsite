@@ -450,11 +450,109 @@ export default function Tickets() {
                           <SelectTrigger className="h-12 md:h-14 text-base md:text-lg border-2 border-white/20 bg-white/5 text-white/80 hover:border-yellow-400 transition-colors rounded-xl md:rounded-2xl">
                             <SelectValue placeholder="Departure city" />
                           </SelectTrigger>
-                          <SelectContent className="bg-gray-800 text-white border-gray-700">
-                            <SelectItem value="karachi">🏙️ Karachi (KHI)</SelectItem>
-                            <SelectItem value="lahore">🏛️ Lahore (LHE)</SelectItem>
-                            <SelectItem value="islamabad">🏢 Islamabad (ISB)</SelectItem>
-                            <SelectItem value="peshawar">🏔️ Peshawar (PEW)</SelectItem>
+                          <SelectContent className="bg-gray-800 text-white border-gray-700 max-h-[400px] overflow-y-auto">
+                            {/* Pakistani Cities */}
+                            <SelectItem value="karachi">Karachi (KHI)</SelectItem>
+                            <SelectItem value="lahore">Lahore (LHE)</SelectItem>
+                            <SelectItem value="islamabad">Islamabad (ISB)</SelectItem>
+                            <SelectItem value="peshawar">Peshawar (PEW)</SelectItem>
+                            <SelectItem value="quetta">Quetta (UET)</SelectItem>
+                            <SelectItem value="multan">Multan (MUX)</SelectItem>
+                            <SelectItem value="sialkot">Sialkot (SKT)</SelectItem>
+                            <SelectItem value="faisalabad">Faisalabad (LYP)</SelectItem>
+                            <SelectItem value="gwadar">Gwadar (GWD)</SelectItem>
+                            <SelectItem value="sukkur">Sukkur (SKZ)</SelectItem>
+                            <SelectItem value="turbat">Turbat (TUK)</SelectItem>
+                            <SelectItem value="chitral">Chitral (CJL)</SelectItem>
+                            <SelectItem value="gilgit">Gilgit (GIL)</SelectItem>
+                            <SelectItem value="skardu">Skardu (KDU)</SelectItem>
+                            <SelectItem value="moenjodaro">Moenjodaro (MJD)</SelectItem>
+                            <SelectItem value="rawalakot">Rawalakot (RAZ)</SelectItem>
+                            <SelectItem value="dadu">Dadu (DDU)</SelectItem>
+                            <SelectItem value="panjgur">Panjgur (PJG)</SelectItem>
+                            <SelectItem value="zhob">Zhob (PZH)</SelectItem>
+                            <SelectItem value="dalbandin">Dalbandin (DBA)</SelectItem>
+                            {/* Middle East */}
+                            <SelectItem value="jeddah">Jeddah (JED)</SelectItem>
+                            <SelectItem value="riyadh">Riyadh (RUH)</SelectItem>
+                            <SelectItem value="madinah">Madinah (MED)</SelectItem>
+                            <SelectItem value="dammam">Dammam (DMM)</SelectItem>
+                            <SelectItem value="taif">Taif (TIF)</SelectItem>
+                            <SelectItem value="abha">Abha (AHB)</SelectItem>
+                            <SelectItem value="tabuk">Tabuk (TUU)</SelectItem>
+                            <SelectItem value="dubai">Dubai (DXB)</SelectItem>
+                            <SelectItem value="abu-dhabi">Abu Dhabi (AUH)</SelectItem>
+                            <SelectItem value="sharjah">Sharjah (SHJ)</SelectItem>
+                            <SelectItem value="doha">Doha (DOH)</SelectItem>
+                            <SelectItem value="kuwait">Kuwait City (KWI)</SelectItem>
+                            <SelectItem value="muscat">Muscat (MCT)</SelectItem>
+                            <SelectItem value="manama">Manama (BAH)</SelectItem>
+                            <SelectItem value="amman">Amman (AMM)</SelectItem>
+                            <SelectItem value="beirut">Beirut (BEY)</SelectItem>
+                            <SelectItem value="cairo">Cairo (CAI)</SelectItem>
+                            <SelectItem value="istanbul">Istanbul (IST)</SelectItem>
+                            <SelectItem value="ankara">Ankara (ESB)</SelectItem>
+                            {/* Europe */}
+                            <SelectItem value="london">London (LHR)</SelectItem>
+                            <SelectItem value="manchester">Manchester (MAN)</SelectItem>
+                            <SelectItem value="birmingham">Birmingham (BHX)</SelectItem>
+                            <SelectItem value="paris">Paris (CDG)</SelectItem>
+                            <SelectItem value="frankfurt">Frankfurt (FRA)</SelectItem>
+                            <SelectItem value="amsterdam">Amsterdam (AMS)</SelectItem>
+                            <SelectItem value="rome">Rome (FCO)</SelectItem>
+                            <SelectItem value="milan">Milan (MXP)</SelectItem>
+                            <SelectItem value="madrid">Madrid (MAD)</SelectItem>
+                            <SelectItem value="barcelona">Barcelona (BCN)</SelectItem>
+                            <SelectItem value="zurich">Zurich (ZRH)</SelectItem>
+                            <SelectItem value="vienna">Vienna (VIE)</SelectItem>
+                            <SelectItem value="stockholm">Stockholm (ARN)</SelectItem>
+                            <SelectItem value="copenhagen">Copenhagen (CPH)</SelectItem>
+                            <SelectItem value="oslo">Oslo (OSL)</SelectItem>
+                            <SelectItem value="brussels">Brussels (BRU)</SelectItem>
+                            <SelectItem value="dublin">Dublin (DUB)</SelectItem>
+                            {/* North America */}
+                            <SelectItem value="new-york">New York (JFK)</SelectItem>
+                            <SelectItem value="los-angeles">Los Angeles (LAX)</SelectItem>
+                            <SelectItem value="chicago">Chicago (ORD)</SelectItem>
+                            <SelectItem value="houston">Houston (IAH)</SelectItem>
+                            <SelectItem value="miami">Miami (MIA)</SelectItem>
+                            <SelectItem value="toronto">Toronto (YYZ)</SelectItem>
+                            <SelectItem value="vancouver">Vancouver (YVR)</SelectItem>
+                            <SelectItem value="montreal">Montreal (YUL)</SelectItem>
+                            {/* Asia-Pacific */}
+                            <SelectItem value="sydney">Sydney (SYD)</SelectItem>
+                            <SelectItem value="melbourne">Melbourne (MEL)</SelectItem>
+                            <SelectItem value="auckland">Auckland (AKL)</SelectItem>
+                            <SelectItem value="singapore">Singapore (SIN)</SelectItem>
+                            <SelectItem value="kuala-lumpur">Kuala Lumpur (KUL)</SelectItem>
+                            <SelectItem value="bangkok">Bangkok (BKK)</SelectItem>
+                            <SelectItem value="jakarta">Jakarta (CGK)</SelectItem>
+                            <SelectItem value="manila">Manila (MNL)</SelectItem>
+                            <SelectItem value="hong-kong">Hong Kong (HKG)</SelectItem>
+                            <SelectItem value="tokyo">Tokyo (NRT)</SelectItem>
+                            <SelectItem value="seoul">Seoul (ICN)</SelectItem>
+                            <SelectItem value="beijing">Beijing (PEK)</SelectItem>
+                            <SelectItem value="shanghai">Shanghai (PVG)</SelectItem>
+                            <SelectItem value="guangzhou">Guangzhou (CAN)</SelectItem>
+                            {/* South Asia */}
+                            <SelectItem value="mumbai">Mumbai (BOM)</SelectItem>
+                            <SelectItem value="delhi">Delhi (DEL)</SelectItem>
+                            <SelectItem value="bangalore">Bangalore (BLR)</SelectItem>
+                            <SelectItem value="chennai">Chennai (MAA)</SelectItem>
+                            <SelectItem value="kolkata">Kolkata (CCU)</SelectItem>
+                            <SelectItem value="hyderabad">Hyderabad (HYD)</SelectItem>
+                            <SelectItem value="colombo">Colombo (CMB)</SelectItem>
+                            <SelectItem value="dhaka">Dhaka (DAC)</SelectItem>
+                            <SelectItem value="kathmandu">Kathmandu (KTM)</SelectItem>
+                            {/* Other */}
+                            <SelectItem value="tehran">Tehran (IKA)</SelectItem>
+                            <SelectItem value="baghdad">Baghdad (BGW)</SelectItem>
+                            <SelectItem value="damascus">Damascus (DAM)</SelectItem>
+                            <SelectItem value="johannesburg">Johannesburg (JNB)</SelectItem>
+                            <SelectItem value="cape-town">Cape Town (CPT)</SelectItem>
+                            <SelectItem value="nairobi">Nairobi (NBO)</SelectItem>
+                            <SelectItem value="casablanca">Casablanca (CMN)</SelectItem>
+                            <SelectItem value="lagos">Lagos (LOS)</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -467,12 +565,109 @@ export default function Tickets() {
                           <SelectTrigger className="h-12 md:h-14 text-base md:text-lg border-2 border-white/20 bg-white/5 text-white/80 hover:border-yellow-400 transition-colors rounded-xl md:rounded-2xl">
                             <SelectValue placeholder="Destination" />
                           </SelectTrigger>
-                          <SelectContent className="bg-gray-800 text-white border-gray-700">
-                            <SelectItem value="jeddah">🕋 Jeddah (JED)</SelectItem>
-                            <SelectItem value="riyadh">🏰 Riyadh (RUH)</SelectItem>
-                            <SelectItem value="madinah">🌙 Madinah (MED)</SelectItem>
-                            <SelectItem value="dubai">🏙️ Dubai (DXB)</SelectItem>
-                            <SelectItem value="doha">✈️ Doha (DOH)</SelectItem>
+                          <SelectContent className="bg-gray-800 text-white border-gray-700 max-h-[400px] overflow-y-auto">
+                            {/* Pakistani Cities */}
+                            <SelectItem value="karachi">Karachi (KHI)</SelectItem>
+                            <SelectItem value="lahore">Lahore (LHE)</SelectItem>
+                            <SelectItem value="islamabad">Islamabad (ISB)</SelectItem>
+                            <SelectItem value="peshawar">Peshawar (PEW)</SelectItem>
+                            <SelectItem value="quetta">Quetta (UET)</SelectItem>
+                            <SelectItem value="multan">Multan (MUX)</SelectItem>
+                            <SelectItem value="sialkot">Sialkot (SKT)</SelectItem>
+                            <SelectItem value="faisalabad">Faisalabad (LYP)</SelectItem>
+                            <SelectItem value="gwadar">Gwadar (GWD)</SelectItem>
+                            <SelectItem value="sukkur">Sukkur (SKZ)</SelectItem>
+                            <SelectItem value="turbat">Turbat (TUK)</SelectItem>
+                            <SelectItem value="chitral">Chitral (CJL)</SelectItem>
+                            <SelectItem value="gilgit">Gilgit (GIL)</SelectItem>
+                            <SelectItem value="skardu">Skardu (KDU)</SelectItem>
+                            <SelectItem value="moenjodaro">Moenjodaro (MJD)</SelectItem>
+                            <SelectItem value="rawalakot">Rawalakot (RAZ)</SelectItem>
+                            <SelectItem value="dadu">Dadu (DDU)</SelectItem>
+                            <SelectItem value="panjgur">Panjgur (PJG)</SelectItem>
+                            <SelectItem value="zhob">Zhob (PZH)</SelectItem>
+                            <SelectItem value="dalbandin">Dalbandin (DBA)</SelectItem>
+                            {/* Middle East */}
+                            <SelectItem value="jeddah">Jeddah (JED)</SelectItem>
+                            <SelectItem value="riyadh">Riyadh (RUH)</SelectItem>
+                            <SelectItem value="madinah">Madinah (MED)</SelectItem>
+                            <SelectItem value="dammam">Dammam (DMM)</SelectItem>
+                            <SelectItem value="taif">Taif (TIF)</SelectItem>
+                            <SelectItem value="abha">Abha (AHB)</SelectItem>
+                            <SelectItem value="tabuk">Tabuk (TUU)</SelectItem>
+                            <SelectItem value="dubai">Dubai (DXB)</SelectItem>
+                            <SelectItem value="abu-dhabi">Abu Dhabi (AUH)</SelectItem>
+                            <SelectItem value="sharjah">Sharjah (SHJ)</SelectItem>
+                            <SelectItem value="doha">Doha (DOH)</SelectItem>
+                            <SelectItem value="kuwait">Kuwait City (KWI)</SelectItem>
+                            <SelectItem value="muscat">Muscat (MCT)</SelectItem>
+                            <SelectItem value="manama">Manama (BAH)</SelectItem>
+                            <SelectItem value="amman">Amman (AMM)</SelectItem>
+                            <SelectItem value="beirut">Beirut (BEY)</SelectItem>
+                            <SelectItem value="cairo">Cairo (CAI)</SelectItem>
+                            <SelectItem value="istanbul">Istanbul (IST)</SelectItem>
+                            <SelectItem value="ankara">Ankara (ESB)</SelectItem>
+                            {/* Europe */}
+                            <SelectItem value="london">London (LHR)</SelectItem>
+                            <SelectItem value="manchester">Manchester (MAN)</SelectItem>
+                            <SelectItem value="birmingham">Birmingham (BHX)</SelectItem>
+                            <SelectItem value="paris">Paris (CDG)</SelectItem>
+                            <SelectItem value="frankfurt">Frankfurt (FRA)</SelectItem>
+                            <SelectItem value="amsterdam">Amsterdam (AMS)</SelectItem>
+                            <SelectItem value="rome">Rome (FCO)</SelectItem>
+                            <SelectItem value="milan">Milan (MXP)</SelectItem>
+                            <SelectItem value="madrid">Madrid (MAD)</SelectItem>
+                            <SelectItem value="barcelona">Barcelona (BCN)</SelectItem>
+                            <SelectItem value="zurich">Zurich (ZRH)</SelectItem>
+                            <SelectItem value="vienna">Vienna (VIE)</SelectItem>
+                            <SelectItem value="stockholm">Stockholm (ARN)</SelectItem>
+                            <SelectItem value="copenhagen">Copenhagen (CPH)</SelectItem>
+                            <SelectItem value="oslo">Oslo (OSL)</SelectItem>
+                            <SelectItem value="brussels">Brussels (BRU)</SelectItem>
+                            <SelectItem value="dublin">Dublin (DUB)</SelectItem>
+                            {/* North America */}
+                            <SelectItem value="new-york">New York (JFK)</SelectItem>
+                            <SelectItem value="los-angeles">Los Angeles (LAX)</SelectItem>
+                            <SelectItem value="chicago">Chicago (ORD)</SelectItem>
+                            <SelectItem value="houston">Houston (IAH)</SelectItem>
+                            <SelectItem value="miami">Miami (MIA)</SelectItem>
+                            <SelectItem value="toronto">Toronto (YYZ)</SelectItem>
+                            <SelectItem value="vancouver">Vancouver (YVR)</SelectItem>
+                            <SelectItem value="montreal">Montreal (YUL)</SelectItem>
+                            {/* Asia-Pacific */}
+                            <SelectItem value="sydney">Sydney (SYD)</SelectItem>
+                            <SelectItem value="melbourne">Melbourne (MEL)</SelectItem>
+                            <SelectItem value="auckland">Auckland (AKL)</SelectItem>
+                            <SelectItem value="singapore">Singapore (SIN)</SelectItem>
+                            <SelectItem value="kuala-lumpur">Kuala Lumpur (KUL)</SelectItem>
+                            <SelectItem value="bangkok">Bangkok (BKK)</SelectItem>
+                            <SelectItem value="jakarta">Jakarta (CGK)</SelectItem>
+                            <SelectItem value="manila">Manila (MNL)</SelectItem>
+                            <SelectItem value="hong-kong">Hong Kong (HKG)</SelectItem>
+                            <SelectItem value="tokyo">Tokyo (NRT)</SelectItem>
+                            <SelectItem value="seoul">Seoul (ICN)</SelectItem>
+                            <SelectItem value="beijing">Beijing (PEK)</SelectItem>
+                            <SelectItem value="shanghai">Shanghai (PVG)</SelectItem>
+                            <SelectItem value="guangzhou">Guangzhou (CAN)</SelectItem>
+                            {/* South Asia */}
+                            <SelectItem value="mumbai">Mumbai (BOM)</SelectItem>
+                            <SelectItem value="delhi">Delhi (DEL)</SelectItem>
+                            <SelectItem value="bangalore">Bangalore (BLR)</SelectItem>
+                            <SelectItem value="chennai">Chennai (MAA)</SelectItem>
+                            <SelectItem value="kolkata">Kolkata (CCU)</SelectItem>
+                            <SelectItem value="hyderabad">Hyderabad (HYD)</SelectItem>
+                            <SelectItem value="colombo">Colombo (CMB)</SelectItem>
+                            <SelectItem value="dhaka">Dhaka (DAC)</SelectItem>
+                            <SelectItem value="kathmandu">Kathmandu (KTM)</SelectItem>
+                            {/* Other */}
+                            <SelectItem value="tehran">Tehran (IKA)</SelectItem>
+                            <SelectItem value="baghdad">Baghdad (BGW)</SelectItem>
+                            <SelectItem value="damascus">Damascus (DAM)</SelectItem>
+                            <SelectItem value="johannesburg">Johannesburg (JNB)</SelectItem>
+                            <SelectItem value="cape-town">Cape Town (CPT)</SelectItem>
+                            <SelectItem value="nairobi">Nairobi (NBO)</SelectItem>
+                            <SelectItem value="casablanca">Casablanca (CMN)</SelectItem>
+                            <SelectItem value="lagos">Lagos (LOS)</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>

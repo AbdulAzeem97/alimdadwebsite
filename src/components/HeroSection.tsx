@@ -1,13 +1,13 @@
 import { Button } from "@/components/ui/button";
-import { Crown, Star, CheckCircle, Users, Award, Shield, Phone, MessageCircle, ArrowRight } from "lucide-react";
+import { Crown, Star, CheckCircle, Users, Award, Shield, Phone, MessageCircle, ArrowRight, Plane, Globe, FileText, GraduationCap, ArrowRightCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const HeroSection = () => {
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
-  const handleRegisterClick = () => {
-    window.location.href = '/hajj';
+  const handleServiceClick = (route: string) => {
+    window.location.href = route;
   };
 
   const handleContactClick = () => {
@@ -15,7 +15,7 @@ const HeroSection = () => {
   };
 
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent("Hi! I'm interested in Hajj 2025 registration. Can you please provide more information?");
+    const message = encodeURIComponent("Hi! I'm interested in your travel services. Can you please provide more information?");
     window.open(`https://wa.me/923330221141?text=${message}`, '_blank');
   };
 
@@ -54,10 +54,79 @@ const HeroSection = () => {
     };
   }, []);
 
+  const categoryButtons = [
+    { 
+      label: "Hajj", 
+      route: "/hajj",
+      icon: Crown,
+      features: [
+        "Sacred Journey Packages",
+        "Expert Guidance",
+        "Government Authorized"
+      ],
+      gradient: "from-amber-500 to-yellow-600"
+    },
+    { 
+      label: "Umrah", 
+      route: "/umrah",
+      icon: Star,
+      features: [
+        "Flexible Packages",
+        "Premium Hotels",
+        "24/7 Support"
+      ],
+      gradient: "from-emerald-500 to-teal-600"
+    },
+    { 
+      label: "Visas", 
+      route: "/VisaServices",
+      icon: FileText,
+      features: [
+        "Fast Processing",
+        "Multiple Countries",
+        "High Success Rate"
+      ],
+      gradient: "from-blue-500 to-indigo-600"
+    },
+    { 
+      label: "Tickets", 
+      route: "/tickets",
+      icon: Plane,
+      features: [
+        "Best Prices",
+        "All Airlines",
+        "Instant Booking"
+      ],
+      gradient: "from-purple-500 to-pink-600"
+    },
+    { 
+      label: "Tours", 
+      route: "/tours",
+      icon: Globe,
+      features: [
+        "Amazing Destinations",
+        "Customized Packages",
+        "Expert Guides"
+      ],
+      gradient: "from-orange-500 to-red-600"
+    },
+    { 
+      label: "Study Abroad", 
+      route: "/student-visa",
+      icon: GraduationCap,
+      features: [
+        "University Partnerships",
+        "Visa Assistance",
+        "Scholarship Guidance"
+      ],
+      gradient: "from-cyan-500 to-blue-600"
+    }
+  ];
+
   return (
     <>
-      {/* Hero Section - Optimized for Viewport */}
-      <section className="relative min-h-[calc(100vh-120px)] md:min-h-[calc(100vh-140px)] overflow-hidden">
+      {/* Hero Section - Increased Height */}
+      <section className="relative min-h-[80vh] max-h-[85vh] overflow-hidden">
         
         {/* Background Video - Continuous Loop */}
         {!videoError && (
@@ -69,18 +138,16 @@ const HeroSection = () => {
             preload="auto"
             controls={false}
             disablePictureInPicture
-            className={`absolute inset-0 w-full h-full object-cover ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
             onLoadedData={() => setVideoLoaded(true)}
             onError={() => setVideoError(true)}
             onPause={(e) => {
-              // Auto-restart if video gets paused
               const video = e.target as HTMLVideoElement;
               if (!video.ended) {
                 video.play().catch(console.error);
               }
             }}
             onEnded={(e) => {
-              // Ensure loop continues
               const video = e.target as HTMLVideoElement;
               video.currentTime = 0;
               video.play().catch(console.error);
@@ -110,229 +177,246 @@ const HeroSection = () => {
           <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-yellow-600 via-amber-600 to-orange-600"></div>
         )}
 
-        {/* Overlay for better text readability */}
-        <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-yellow-600 via-amber-600 to-orange-600 opacity-20"></div>
+        {/* Enhanced Overlay with animated gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-black/60 via-black/40 to-black/60"></div>
+        
+        {/* Animated mesh gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-yellow-600/20 via-transparent to-amber-600/10 animate-pulse-slow"></div>
 
-        {/* Dark overlay for depth - Very transparent for better video visibility */}
-        <div className="absolute inset-0 bg-black/15"></div>
+        {/* Floating particles effect */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-yellow-400 rounded-full animate-float-slow opacity-60"></div>
+          <div className="absolute top-1/3 right-1/4 w-3 h-3 bg-amber-300 rounded-full animate-float-medium opacity-50"></div>
+          <div className="absolute bottom-1/3 left-1/3 w-2 h-2 bg-yellow-500 rounded-full animate-float-fast opacity-70"></div>
+          <div className="absolute top-2/3 right-1/3 w-2 h-2 bg-orange-400 rounded-full animate-float-slow opacity-60"></div>
+        </div>
 
-        {/* Subtle Mesh Gradient Overlay - More transparent */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-yellow-600/5 via-transparent to-amber-600/3"></div>
-        <div className="absolute inset-0 bg-gradient-to-bl from-orange-600/4 via-transparent to-yellow-700/5"></div>
-
-
+        {/* Fixed Left Side Navigation Buttons */}
+        <div className="fixed left-4 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3">
+          <button
+            onClick={handleContactClick}
+            className="bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-500 text-gray-900 p-3 sm:p-4 rounded-full shadow-[0_0_30px_rgba(245,158,11,0.6)] hover:shadow-[0_0_50px_rgba(245,158,11,0.8)] transition-all duration-300 hover:scale-110 border-2 border-yellow-300/80 hover:border-yellow-200 group relative overflow-hidden animate-pulse-glow"
+            title="Contact Us"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+            <Phone className="w-5 h-5 sm:w-6 sm:h-6 relative z-10" />
+          </button>
+          <button
+            onClick={handleWhatsAppClick}
+            className="bg-gradient-to-r from-green-500 via-emerald-400 to-green-500 text-white p-3 sm:p-4 rounded-full shadow-[0_0_30px_rgba(34,197,94,0.6)] hover:shadow-[0_0_50px_rgba(34,197,94,0.8)] transition-all duration-300 hover:scale-110 border-2 border-green-300/80 hover:border-green-200 group relative overflow-hidden"
+            title="WhatsApp Us"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+            <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 relative z-10" />
+          </button>
+        </div>
 
         {/* Foreground Content */}
-        <div className="container mx-auto px-4 py-8 md:py-12 flex flex-col lg:flex-row items-center justify-center min-h-[calc(100vh-120px)] md:min-h-[calc(100vh-140px)] relative z-10">
+        <div className="container mx-auto px-4 py-4 md:py-6 flex flex-col items-center justify-center h-full relative z-10">
           
-          {/* Left Content */}
-          <div className="flex-1 text-center lg:text-left mb-8 lg:mb-0 lg:pr-8 animate-fade-in-up">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 leading-tight">
-              <span className="text-yellow-300 drop-shadow-[0_0_30px_rgba(253,224,71,0.8)] font-black tracking-tight">
-                HAJJ 2026
+          {/* Main Content - Enhanced Typography */}
+          <div className="w-full text-center animate-fade-in-up">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-3 leading-tight">
+              <span className="inline-block text-yellow-300 drop-shadow-[0_0_30px_rgba(253,224,71,0.9)] animate-text-glow">
+                EXPLORE THE WORLD
               </span>
               <br />
-              <span className="text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.5)] font-bold">
-                SACRED JOURNEY
+              <span className="inline-block text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)] mt-1">
+                WITH FAITH
               </span>
               <br />
-              <span className="text-amber-300 animate-pulse drop-shadow-[0_0_25px_rgba(251,191,36,0.8)] font-black">
-                AWAITS YOU
+              <span className="inline-block bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-300 bg-clip-text text-transparent animate-gradient-x drop-shadow-[0_0_25px_rgba(251,191,36,0.9)] mt-1">
+                & EXCELLENCE
               </span>
             </h1>
-            
-            <p className="text-base md:text-lg lg:text-xl text-gray-200 mb-3 font-medium">
-              Embark on the <span className="text-yellow-300 font-black">sacred journey</span> with <span className="text-yellow-300 font-black">AL IMDAD TRAVELS</span>
-            </p>
-            <p className="text-sm md:text-base text-gray-300 font-medium mb-6">
-              Your trusted companion for over 20 years
-            </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-6">
-              <Button 
-                variant="hero" 
-                size="xl"
-                onClick={handleRegisterClick}
-                className="shadow-[0_0_30px_rgba(245,158,11,0.6)]"
-              >
-                <Crown className="w-5 h-5 mr-2" />
-                Register Now for Hajj 2026
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-              <Button 
-                variant="outlineGolden" 
-                size="xl"
-                onClick={handleContactClick}
-                className="text-white border-white hover:bg-white hover:text-yellow-600 shadow-[0_0_20px_rgba(255,255,255,0.2)]"
-              >
-                <Phone className="w-5 h-5 mr-2" />
-                Contact Us
-              </Button>
-            </div>
-
-            {/* Quick Stats - Enhanced Premium Golden Glow */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center lg:text-left">
-              <div className="bg-black/50 backdrop-blur-lg rounded-xl p-3 border border-yellow-400/40 shadow-[0_0_30px_rgba(245,158,11,0.3)] hover:shadow-[0_0_40px_rgba(245,158,11,0.5)] hover:border-yellow-400/60 transition-all duration-500 hover:scale-105 hover:-translate-y-1">
-                <div className="text-2xl font-black text-yellow-300 drop-shadow-[0_0_20px_rgba(253,224,71,0.8)] animate-pulse">20+</div>
-                <div className="text-xs text-gray-200 font-medium">Years Experience</div>
-              </div>
-              <div className="bg-black/50 backdrop-blur-lg rounded-xl p-3 border border-yellow-400/40 shadow-[0_0_30px_rgba(245,158,11,0.3)] hover:shadow-[0_0_40px_rgba(245,158,11,0.5)] hover:border-yellow-400/60 transition-all duration-500 hover:scale-105 hover:-translate-y-1">
-                <div className="text-2xl font-black text-yellow-300 drop-shadow-[0_0_20px_rgba(253,224,71,0.8)] animate-pulse">20K+</div>
-                <div className="text-xs text-gray-200 font-medium">Happy Pilgrims</div>
-              </div>
-              <div className="bg-black/50 backdrop-blur-lg rounded-xl p-3 border border-yellow-400/40 shadow-[0_0_30px_rgba(245,158,11,0.3)] hover:shadow-[0_0_40px_rgba(245,158,11,0.5)] hover:border-yellow-400/60 transition-all duration-500 hover:scale-105 hover:-translate-y-1">
-                <div className="text-2xl font-black text-yellow-300 drop-shadow-[0_0_20px_rgba(253,224,71,0.8)] animate-pulse">100%</div>
-                <div className="text-xs text-gray-200 font-medium">Satisfaction</div>
-              </div>
-              <div className="bg-black/50 backdrop-blur-lg rounded-xl p-3 border border-yellow-400/40 shadow-[0_0_30px_rgba(245,158,11,0.3)] hover:shadow-[0_0_40px_rgba(245,158,11,0.5)] hover:border-yellow-400/60 transition-all duration-500 hover:scale-105 hover:-translate-y-1">
-                <div className="text-2xl font-black text-yellow-300 drop-shadow-[0_0_20px_rgba(253,224,71,0.8)] animate-pulse">24/7</div>
-                <div className="text-xs text-gray-200 font-medium">Support</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Content - Cards */}
-          <div className="flex-1 max-w-2xl w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              
-              {/* How to Register Card */}
-              <div className="bg-black/50 backdrop-blur-2xl border-2 border-yellow-400/60 rounded-2xl p-3 shadow-[0_0_60px_rgba(255,193,7,0.4)] hover:shadow-[0_0_80px_rgba(255,193,7,0.6)] transition-all duration-500 transform hover:scale-105 hover:-translate-y-2">
-                
-                {/* Header */}
-                <div className="text-center mb-3">
-                  <h3 className="text-2xl font-black text-yellow-300">
-                    HOW TO REGISTER
-                  </h3>
-                  <p className="text-xs text-yellow-200/80 mt-1">Follow these simple steps</p>
-                </div>
-                
-                {/* Steps */}
-                <div className="space-y-2 mb-3">
-                  {[
-                    { step: "1", text: "Visit aitravels.com" },
-                    { step: "2", text: "Click HAJJ 2026" },
-                    { step: "3", text: "Fill details" },
-                    { step: "4", text: "Submit & Start" }
-                  ].map((item, i) => (
-                    <div key={i} className="group">
-                      <div className="flex items-center space-x-2 p-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 hover:border-yellow-400/40 transition-all duration-300">
-                        <div className="flex-shrink-0 w-6 h-6 bg-gradient-to-r from-yellow-500 to-amber-500 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.6)] group-hover:scale-110 transition-transform duration-300">
-                          <span className="text-white text-xs font-black">
-                            {item.step}
-                          </span>
-                        </div>
-                        <div className="flex-1">
-                          <p className="font-semibold text-xs text-yellow-300">
-                            {item.text}
-                          </p>
-                        </div>
-                        <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          <ArrowRight className="w-3 h-3 text-yellow-400" />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                
-                {/* CTA Button */}
-                <div className="text-center">
-                  <Button 
-                    variant="golden" 
-                    size="sm" 
-                    className="w-full font-bold text-xs py-2 shadow-[0_0_20px_rgba(245,158,11,0.6)] hover:shadow-[0_0_30px_rgba(245,158,11,0.8)] transform hover:scale-105 transition-all duration-300"
-                    onClick={handleRegisterClick}
+            {/* Category Navigation Cards - Enhanced Design */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-8 max-w-7xl mx-auto">
+              {categoryButtons.map((category, index) => {
+                const Icon = category.icon;
+                return (
+                  <div
+                    key={index}
+                    className="group bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-md rounded-xl p-4 sm:p-5 border-2 border-yellow-500/40 hover:border-yellow-400/70 transition-all duration-500 hover:shadow-[0_0_40px_rgba(245,158,11,0.6)] hover:-translate-y-1 relative overflow-hidden animate-slide-up"
+                    style={{ animationDelay: `${index * 0.1}s` }}
                   >
-                    <Crown className="w-3 h-3 mr-1" />
-                    Start Registration
-                    <ArrowRight className="w-3 h-3 ml-1" />
-                  </Button>
-                </div>
-              </div>
-
-              {/* Why Choose AL IMDAD Card */}
-              <div className="bg-black/50 backdrop-blur-2xl border-2 border-amber-400/60 rounded-2xl p-3 shadow-[0_0_60px_rgba(251,191,36,0.4)] hover:shadow-[0_0_80px_rgba(251,191,36,0.6)] transition-all duration-500 transform hover:scale-105 hover:-translate-y-2">
-                
-                {/* Header */}
-                <div className="text-center mb-3">
-                  <h3 className="text-2xl font-black text-amber-300">
-                    WHY CHOOSE AL IMDAD?
-                  </h3>
-                </div>
-                
-                {/* Features */}
-                <div className="space-y-2 mb-3">
-                  {[
-                    { icon: Award, text: "Expert planning" },
-                    { icon: Users, text: "Multilingual guides" },
-                    { icon: Shield, text: "Trusted service" },
-                    { icon: Star, text: "5-star accommodations" }
-                  ].map((item, i) => (
-                    <div key={i} className="group">
-                      <div className="flex items-center space-x-2 p-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 hover:border-amber-400/40 transition-all duration-300">
-                        <div className="flex-shrink-0 w-6 h-6 bg-gradient-to-r from-yellow-500 to-amber-500 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.6)] group-hover:scale-110 transition-transform duration-300">
-                          <item.icon className="w-3 h-3 text-white" />
-                        </div>
-                        <div className="flex-1">
-                          <p className="font-semibold text-xs text-white">
-                            {item.text}
-                          </p>
-                        </div>
-                        <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          <ArrowRight className="w-3 h-3 text-amber-400" />
-                        </div>
-                      </div>
+                    {/* Animated background gradient */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-600/10 to-amber-600/5 opacity-100 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    
+                    {/* Shine effect on hover */}
+                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-400/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
                     </div>
-                  ))}
-                </div>
-                
-                {/* CTA Button */}
-                <div className="text-center">
-                  <Button 
-                    variant="golden" 
-                    size="sm" 
-                    className="w-full font-bold text-xs py-2 shadow-[0_0_20px_rgba(245,158,11,0.6)] hover:shadow-[0_0_30px_rgba(245,158,11,0.8)] transform hover:scale-105 transition-all duration-300"
-                    onClick={handleContactClick}
-                  >
-                    <ArrowRight className="w-3 h-3 mr-1" />
-                    Learn More
-                    <ArrowRight className="w-3 h-3 ml-1" />
-                  </Button>
-                </div>
-              </div>
+
+                    {/* Card Content */}
+                    <div className="relative z-10 flex flex-col h-full">
+                      {/* Icon with gradient background */}
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-3 rounded-lg bg-gradient-to-br from-yellow-500 to-amber-600 p-2 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <Icon className="w-full h-full text-white" />
+                      </div>
+
+                      {/* Heading */}
+                      <h3 className="text-sm sm:text-base font-black text-yellow-400 mb-3 drop-shadow-lg text-center group-hover:text-yellow-300 transition-colors">
+                        {category.label}
+                      </h3>
+                      
+                      {/* Features List - Single Line - Left Aligned */}
+                      <ul className="space-y-1 sm:space-y-1.5 flex-1 mb-3 text-left">
+                        {category.features.map((feature, idx) => (
+                          <li key={idx} className="flex items-center min-w-0 justify-start">
+                            <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-500 mr-2 flex-shrink-0 group-hover:text-yellow-400 transition-colors" />
+                            <span className="text-[10px] sm:text-xs text-gray-200 font-medium leading-tight truncate group-hover:text-white transition-colors block min-w-0 flex-1 text-left">
+                              {feature}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                      
+                      {/* Button */}
+                      <button
+                        onClick={() => handleServiceClick(category.route)}
+                        className="w-full bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 hover:shadow-2xl text-white font-bold py-2 sm:py-2.5 px-3 sm:px-4 rounded-lg transition-all duration-300 hover:scale-105 flex items-center justify-center gap-1.5 text-xs sm:text-sm shadow-lg group/btn relative overflow-hidden"
+                      >
+                        <span className="relative z-10 whitespace-nowrap">Explore</span>
+                        <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 relative z-10 group-hover/btn:translate-x-0.5 transition-transform" />
+                        <div className="absolute inset-0 bg-white/20 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></div>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
-            {/* WhatsApp Quick Contact */}
-            <div className="mt-6 text-center">
-              <Button 
-                variant="outlineGolden" 
-                size="sm"
-                onClick={handleWhatsAppClick}
-                className="text-white border-white hover:bg-white hover:text-amber-600"
-              >
-                <svg className="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
-                </svg>
-                WhatsApp Quick Contact
-              </Button>
+
+            {/* Compact Quick Stats */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 max-w-4xl mx-auto">
+              {[
+                { value: "20+", label: "Years Experience" },
+                { value: "50K+", label: "Happy Travelers" },
+                { value: "100%", label: "Satisfaction" },
+                { value: "24/7", label: "Support" }
+              ].map((stat, idx) => {
+                return (
+                  <div 
+                    key={idx}
+                    className="bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-xl rounded-lg p-2 sm:p-2.5 border border-white/30 shadow-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:border-yellow-400/60 transition-all duration-300 hover:scale-105 group animate-fade-in-up"
+                    style={{ animationDelay: `${idx * 0.1 + 0.6}s` }}
+                  >
+                    <div className="text-lg sm:text-xl md:text-2xl font-black text-yellow-300 drop-shadow-[0_0_15px_rgba(253,224,71,0.8)] mb-0.5 group-hover:text-yellow-200 transition-colors">{stat.value}</div>
+                    <div className="text-[10px] sm:text-xs text-gray-200 font-medium group-hover:text-white transition-colors">{stat.label}</div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
         </div>
 
-        {/* Bottom decorative elements */}
-        <div className="absolute bottom-0 left-0 right-0 z-20">
-          <div className="h-2 bg-gradient-to-r from-yellow-500 via-amber-400 via-orange-400 to-yellow-500"></div>
-          <div className="h-px bg-white/30"></div>
-        </div>
       </section>
 
-      {/* Animation styles */}
+      {/* Enhanced Animation styles */}
       <style>{`
         @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(40px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up { 
+          animation: fadeInUp 1s ease-out forwards; 
+        }
+        
+        @keyframes slideUp {
           from { opacity: 0; transform: translateY(30px); }
           to { opacity: 1; transform: translateY(0); }
         }
-        .animate-fade-in-up { animation: fadeInUp 1s ease-out forwards; }
+        .animate-slide-up { 
+          animation: slideUp 0.8s ease-out forwards;
+          opacity: 0;
+        }
+        
+        @keyframes pulse-slow {
+          0%, 100% { 
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.6), 0 0 60px rgba(245, 158, 11, 0.3);
+          }
+          50% { 
+            box-shadow: 0 0 40px rgba(245, 158, 11, 0.8), 0 0 80px rgba(245, 158, 11, 0.5);
+          }
+        }
+        .animate-pulse-slow { 
+          animation: pulse-slow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+          0%, 100% { 
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.6);
+            transform: scale(1);
+          }
+          50% { 
+            box-shadow: 0 0 50px rgba(245, 158, 11, 0.8);
+            transform: scale(1.02);
+          }
+        }
+        .animate-pulse-glow { 
+          animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes gradient-x {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+        .animate-gradient-x {
+          background-size: 200% 200%;
+          animation: gradient-x 3s ease infinite;
+        }
+
+        @keyframes text-glow {
+          0%, 100% { 
+            filter: drop-shadow(0 0 30px rgba(253, 224, 71, 0.9));
+          }
+          50% { 
+            filter: drop-shadow(0 0 50px rgba(253, 224, 71, 1));
+          }
+        }
+        .animate-text-glow {
+          animation: text-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes float-slow {
+          0%, 100% { transform: translateY(0px) translateX(0px); }
+          25% { transform: translateY(-20px) translateX(10px); }
+          50% { transform: translateY(-40px) translateX(-10px); }
+          75% { transform: translateY(-20px) translateX(5px); }
+        }
+        .animate-float-slow {
+          animation: float-slow 8s ease-in-out infinite;
+        }
+
+        @keyframes float-medium {
+          0%, 100% { transform: translateY(0px) translateX(0px); }
+          25% { transform: translateY(-30px) translateX(-15px); }
+          50% { transform: translateY(-60px) translateX(15px); }
+          75% { transform: translateY(-30px) translateX(-8px); }
+        }
+        .animate-float-medium {
+          animation: float-medium 6s ease-in-out infinite;
+        }
+
+        @keyframes float-fast {
+          0%, 100% { transform: translateY(0px) translateX(0px); }
+          25% { transform: translateY(-25px) translateX(12px); }
+          50% { transform: translateY(-50px) translateX(-12px); }
+          75% { transform: translateY(-25px) translateX(6px); }
+        }
+        .animate-float-fast {
+          animation: float-fast 4s ease-in-out infinite;
+        }
+
+        @keyframes bounce-slow {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-slow {
+          animation: bounce-slow 2s ease-in-out infinite;
+        }
       `}</style>
     </>
   );

@@ -193,7 +193,7 @@ const TestimonialsSection = () => {
             <div className="w-12 h-12 bg-gradient-to-br from-yellow-500 to-amber-500 rounded-xl flex items-center justify-center mx-auto mb-2 shadow-xl group-hover:shadow-2xl transition-all duration-500 group-hover:scale-110 group-hover:rotate-3 border-2 border-orange-400">
               <Users className="w-5 h-5 text-white" />
             </div>
-            <div className="text-xl lg:text-2xl font-bold text-gray-900 mb-1">20,000+</div>
+            <div className="text-xl lg:text-2xl font-bold text-gray-900 mb-1">20K+</div>
             <div className="text-gray-600 font-semibold text-xs">Happy Pilgrims</div>
           </div>
           <div className="text-center group">

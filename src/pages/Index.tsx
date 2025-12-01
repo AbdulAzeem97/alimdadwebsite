@@ -42,7 +42,7 @@ const BusinessHighlights = () => {
     {
       icon: Users,
       title: "HAPPY CUSTOMERS",
-      value: "50,000+",
+      value: "50K+",
       description: "Satisfied pilgrims served successfully",
       color: "from-yellow-600 to-amber-700"
     },

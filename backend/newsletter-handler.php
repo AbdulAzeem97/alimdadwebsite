@@ -364,7 +364,7 @@ function sendWelcomeEmail($email, $name, $isReactivation = false) {
     $headers[] = 'MIME-Version: 1.0';
     $headers[] = 'Content-type: text/html; charset=UTF-8';
     $headers[] = 'From: AL IMDAD TRAVELS <noreply@alimdad.kubixcreative.com>';
-    $headers[] = 'Reply-To: info@kubixcreative.com';
+    $headers[] = 'Reply-To: info@aitravels.com';
     $headers[] = 'X-Mailer: PHP/' . phpversion();
     
     return mail($email, $subject, $emailBody, implode("\r\n", $headers));
@@ -466,7 +466,7 @@ function sendUnsubscribeEmail($email, $name) {
     $headers[] = 'MIME-Version: 1.0';
     $headers[] = 'Content-type: text/html; charset=UTF-8';
     $headers[] = 'From: AL IMDAD TRAVELS <noreply@alimdad.kubixcreative.com>';
-    $headers[] = 'Reply-To: info@kubixcreative.com';
+    $headers[] = 'Reply-To: info@aitravels.com';
     $headers[] = 'X-Mailer: PHP/' . phpversion();
     
     return mail($email, $subject, $emailBody, implode("\r\n", $headers));

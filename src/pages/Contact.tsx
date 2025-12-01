@@ -105,7 +105,7 @@ const Contact = () => {
   };
 
   const handleEmailClick = () => {
-    window.open('mailto:info@kubixcreative.com', '_self');
+    window.open('mailto:info@aitravels.com', '_self');
   };
 
   const contactInfo = [
@@ -126,7 +126,7 @@ const Contact = () => {
     {
       icon: Mail,
       title: "Email Address",
-      value: "info@kubixcreative.com",
+      value: "info@aitravels.com",
       action: handleEmailClick,
       color: "gray"
     },
@@ -404,7 +404,7 @@ const Contact = () => {
                   <div className="space-y-4">
                     <div className="flex items-center space-x-3">
                       <Award className="w-5 h-5 text-yellow-500" />
-                      <span className="text-gray-700">15+ Years Experience</span>
+                      <span className="text-gray-700">20+ Years Experience</span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Users className="w-5 h-5 text-yellow-500" />

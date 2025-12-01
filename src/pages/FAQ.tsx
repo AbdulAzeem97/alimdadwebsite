@@ -16,42 +16,133 @@ const FAQ = () => {
     );
   };
 
-  const faqData = [
+  const faqData: Array<{
+    question: string;
+    answer: string;
+    hasMap?: boolean;
+    mapUrl?: string;
+  }> = [
     {
       question: "What services does Al-Imdad Travels provide?",
-      answer: "Since 2006, we have been providing complete travel services, including: - Hajj & Umrah Packages - Student Visas (Study Abroad) - Visit & Tour Visas - Domestic & International Air Ticketing - Worldwide Hotel & Transfer Bookings - Insurance / Takaful for Travel Purpose"
+      answer: `Established in 2006, Al-Imdad Travels offers comprehensive travel solutions:
+
+• Hajj & Umrah Packages
+• Student Visa Consultancy
+• Visit & Tour Visa Services
+• Domestic & International Flight Bookings
+• Global Hotel Reservations
+• Airport Transfer Services
+• Travel Insurance & Takaful`
     },
     {
       question: "Do you provide complete Hajj & Umrah packages?",
-      answer: "Yes ✅ We provide complete Hajj & Umrah packages including: - Flights - Visa processing - Hotel accommodation - Transport - Ziyarat tours"
+      answer: `Yes, we offer comprehensive Hajj & Umrah packages that include:
+
+• Round-trip flight bookings
+• Complete visa processing assistance
+• Hotel accommodation near Haram
+• Transportation services
+• Guided Ziyarat tours
+• 24/7 support throughout your journey`
     },
     {
       question: "Which countries are available for student visas?",
-      answer: "We provide consultancy for multiple destinations, including: - United Kingdom (UK) - United States of America (USA) - Canada - Australia - Europe (Germany, Italy, etc.) - Many other study destinations"
+      answer: `Our student visa consultancy covers major educational destinations:
+
+• United Kingdom
+• United States of America
+• Canada
+• Australia
+• Germany, Italy, and other European countries
+• Additional study destinations based on requirements
+
+We provide guidance on course selection, university applications, and visa documentation.`
     },
     {
       question: "Which destinations do you cover for visit visas & tours?",
-      answer: "We arrange visit visas and customized tour packages for: - Middle East - Turkey - Europe - Far East (Malaysia, Thailand, Singapore) - Worldwide destinations"
+      answer: `We facilitate visit visas and custom tour packages to:
+
+• Middle East (Saudi Arabia, UAE, Qatar, etc.)
+• Turkey
+• Europe (various countries)
+• Southeast Asia (Malaysia, Thailand, Singapore)
+• Global destinations worldwide
+
+Our team creates personalized itineraries tailored to your preferences and budget.`
     },
     {
       question: "How can I book domestic or international tickets?",
-      answer: "You can book your flights through: - Phone call - WhatsApp - Visiting our office ✅ We provide 24/7 ticketing support."
+      answer: `Flight bookings can be made through multiple channels:
+
+• Phone consultations
+• WhatsApp messaging
+• In-person visits to our office
+
+We offer round-the-clock ticketing support to ensure you find the best available fares and convenient schedules.`
     },
     {
       question: "How long does visa processing take?",
-      answer: "Visa processing depends on the country's rules and embassy requirements. Normally: - Visit Visa: 7–15 working days - Student Visa: 8–12 weeks - Umrah Visa: 2–5 working days"
+      answer: `Processing times vary by destination and visa type:
+
+• Visit Visas: 7-15 working days
+• Student Visas: 8-12 weeks
+• Umrah Visa: 2-5 working days
+
+These timelines depend on embassy requirements, document completeness, and seasonal demand. Our team keeps clients updated throughout the process.`
     },
     {
       question: "Do you offer installment plans for packages?",
-      answer: "Yes ✅ Selected Hajj & Umrah packages are available on easy installment/payment plans (Terms & Conditions apply)."
+      answer: `Yes, selected Hajj & Umrah packages include flexible payment options:
+
+• Easy installment plans available
+• Structured payment schedules
+• Terms and conditions apply
+
+Please contact our team to discuss available payment plans and find an option that works for you.`
     },
     {
       question: "Where is your office located and what are the timings?",
-      answer: "📍 Head Office Address: Ground Floor, Office #1, Plot # FL-4/10, Main Rashid Minhas Road, Near NIPA Chowrangi, Block 5, Gulshan-e-Iqbal, Karachi, Pakistan. 📍 Google Maps Location: https://goo.gl/maps/Y7N5jKX351E2 ⏰ Office Timings: Monday – Saturday: 11:00 AM to 8:00 PM (Sunday closed)"
+      hasMap: true,
+      answer: `Our Head Office is located at:
+
+Ground Floor, Office #1
+Plot # FL-4/10, Main Rashid Minhas Road
+Near NIPA Chowrangi, Block 5
+Gulshan-e-Iqbal, Karachi, Pakistan
+
+Office Timings:
+Monday to Saturday: 11:00 AM - 8:00 PM
+Sunday: Closed`,
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.1234567890123!2d67.0950648!3d24.9197337!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb338ccc58cfddb%3A0x70190a2c3a7d667f!2sAL%20IMDAD%20TRAVELS%20PVT%20LTD%20(BUKHARI%20TRAVELS)!5e0!3m2!1sen!2spk!4v1234567890123!5m2!1sen!2spk"
     },
     {
       question: "Contact Details (Department-wise)",
-      answer: "📚 Study Abroad & Immigration\n📱 0333 0221140\n📱 0330 0499584\n🔗 WhatsApp: wa.me/923330221140\n🔗 WhatsApp: wa.me/923300499584\n\n✈️ International & Domestic Tickets\n📱 0333 0221141\n📱 0333 0221142\n🔗 WhatsApp: wa.me/923330221141\n🔗 WhatsApp: wa.me/923330221142\n\n🕋 Hajj & Umrah\n📱 0333 0221143\n📱 0330 0499579\n📱 0330 0499581\n🔗 WhatsApp: wa.me/923330221143\n🔗 WhatsApp: wa.me/923300499579\n🔗 WhatsApp: wa.me/923300499581\n\n🌍 Visit Visas & Tours\n📱 0330 0499582\n📱 0330 0499584\n🔗 WhatsApp: wa.me/923300499584\n🔗 WhatsApp: wa.me/923300499582\n\n☎️ Landline (General Queries)\n021-34966410 / 11 | 021-34800090\n\n📧 Email Contacts\nticketing@aitravels.com\nstudyabroad@aitravels.com\nhajj.umrah@aitravels.com\nvisa.tours@aitravels.com\n\n🌐 Website: www.aitravels.com"
+      answer: `STUDY ABROAD & IMMIGRATION
+Phone: 0333 0221140, 0330 0499584
+WhatsApp: wa.me/923330221140, wa.me/923300499584
+
+TICKETING SERVICES (Domestic & International)
+Phone: 0333 0221141, 0333 0221142
+WhatsApp: wa.me/923330221141, wa.me/923330221142
+
+HAJJ & UMRAH SERVICES
+Phone: 0333 0221143, 0330 0499579, 0330 0499581
+WhatsApp: wa.me/923330221143, wa.me/923300499579, wa.me/923300499581
+
+VISIT VISAS & TOURS
+Phone: 0330 0499582, 0330 0499584
+WhatsApp: wa.me/923300499584, wa.me/923300499582
+
+LANDLINE (General Inquiries)
+021-34966410 / 11 | 021-34800090
+
+EMAIL ADDRESSES
+ticketing@aitravels.com
+studyabroad@aitravels.com
+hajj.umrah@aitravels.com
+visa.tours@aitravels.com
+
+Website: www.aitravels.com`
     }
   ];
 
@@ -124,6 +215,32 @@ const FAQ = () => {
                         <p className="text-gray-700 leading-relaxed whitespace-pre-line">
                           {item.answer}
                         </p>
+                        {item.hasMap && item.mapUrl && (
+                          <div className="mt-6">
+                            <div className="rounded-lg overflow-hidden shadow-lg border border-gray-200">
+                              <iframe
+                                src={item.mapUrl}
+                                width="100%"
+                                height="300"
+                                style={{ border: 0 }}
+                                allowFullScreen
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                                className="w-full"
+                                title="Al Imdad Travels Location"
+                              />
+                            </div>
+                            <a
+                              href="https://goo.gl/maps/Y7N5jKX351E2"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center mt-3 text-yellow-600 hover:text-yellow-700 font-medium transition-colors"
+                            >
+                              <MapPin className="w-4 h-4 mr-2" />
+                              Open in Google Maps
+                            </a>
+                          </div>
+                        )}
                       </div>
                     </div>
                   )}

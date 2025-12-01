@@ -29,7 +29,7 @@ const ServicesSection = () => {
       image: kaabaHajj,
       features: ["5-star hotels", "Expert guides", "Group support", "Complete arrangements"],
       color: "yellow",
-      price: "From PKR 450,000",
+      
       highlight: true
     },
     {
@@ -39,7 +39,7 @@ const ServicesSection = () => {
       image: medinaMosque,
       features: ["Flexible dates", "Premium hotels", "Transportation", "Spiritual guidance"],
       color: "amber",
-      price: "From PKR 85,000",
+      // price: "From PKR 85,000",
       highlight: true
     },
     {
@@ -55,16 +55,14 @@ const ServicesSection = () => {
       title: "Student Visa",
       description: "Complete student visa assistance for international education",
       features: ["Document guidance", "Application support", "Interview prep", "Fast processing"],
-      color: "yellow",
-      price: "From PKR 25,000"
+      color: "yellow"
     },
     {
       icon: MapPin,
       title: "Tours & Travel",
       description: "Amazing tour packages to Malaysia, Singapore, Thailand and more",
       features: ["Malaysia tours", "Singapore packages", "Thailand trips", "Custom itineraries"],
-      color: "amber",
-      price: "From PKR 75,000"
+      color: "amber"  
     }
   ];
 

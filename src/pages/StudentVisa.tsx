@@ -212,7 +212,7 @@ const StudentVisa = () => {
     { number: "50,000+", label: "Students Helped", icon: <Users className="w-8 h-8 text-yellow-600" /> },
     { number: "95%", label: "Success Rate", icon: <TrendingUp className="w-8 h-8 text-yellow-600" /> },
     { number: "25+", label: "Countries", icon: <Globe className="w-8 h-8 text-yellow-600" /> },
-    { number: "15", label: "Years Experience", icon: <Award className="w-8 h-8 text-yellow-600" /> }
+    { number: "20+", label: "Years Experience", icon: <Award className="w-8 h-8 text-yellow-600" /> }
   ];
 
   

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail, MapPin, Crown, Star, ChevronDown, BookOpen, Calendar, HelpCircle } from "lucide-react";
+import { Menu, X, Phone, Mail, MapPin, Crown, Star, ChevronDown, BookOpen, Calendar, HelpCircle, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import AITLogo from "@/assets/AIT.png";
 import { 
@@ -79,6 +79,11 @@ const Header = () => {
       ]
     },
     { label: "Tours", href: "/tours" },
+    { 
+      label: "Study Abroad", 
+      href: "/student-visa",
+      icon: GraduationCap
+    },
     { label: "About", href: "/about" },
     { label: "Clients", href: "/clients" },
     { label: "Contact", href: "/contact" },

@@ -420,11 +420,11 @@ const Tours = () => {
             <div className="bg-white/10 backdrop-blur-lg rounded-2xl shadow-xl p-8 max-w-4xl mx-auto">
   <div className="grid grid-cols-3 gap-8 max-w-3xl mx-auto py-8">
     <div className="text-center">
-      <div className="text-3xl lg:text-4xl font-black text-white mb-2">15+</div>
+      <div className="text-3xl lg:text-4xl font-black text-white mb-2">20+</div>
       <div className="text-white/70 text-sm lg:text-base font-semibold">Years Experience</div>
     </div>
     <div className="text-center border-x border-white/30">
-      <div className="text-3xl lg:text-4xl font-black text-yellow-400 mb-2">1000+</div>
+      <div className="text-3xl lg:text-4xl font-black text-yellow-400 mb-2">50K+</div>
       <div className="text-white/70 text-sm lg:text-base font-semibold">Happy Travelers</div>
     </div>
     <div className="text-center">

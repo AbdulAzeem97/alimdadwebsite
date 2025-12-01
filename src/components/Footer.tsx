@@ -90,7 +90,7 @@ const Footer = () => {
                 </div>
                 <div className="flex items-center justify-center space-x-3">
                   <Phone className="w-4 h-4 text-gray-400 flex-shrink-0" />
-                  <p className="text-gray-300 font-medium">0330 0499582</p>
+                  <p className="text-gray-300 font-medium">0330 0499584</p>
                 </div>
                 <div className="flex justify-center gap-4 mt-6">
                   <a href="https://wa.me/923330221140" target="_blank" rel="noopener noreferrer" className="relative w-12 h-12 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl">
@@ -192,11 +192,11 @@ const Footer = () => {
               <div className="space-y-4 text-sm">
                 <div className="flex items-center justify-center space-x-3">
                   <Phone className="w-4 h-4 text-gray-400 flex-shrink-0" />
-                  <p className="text-gray-300 font-medium">0333 0221141</p>
+                  <p className="text-gray-300 font-medium">+923300499582</p>
                 </div>
                 <div className="flex items-center justify-center space-x-3">
                   <Phone className="w-4 h-4 text-gray-400 flex-shrink-0" />
-                  <p className="text-gray-300 font-medium">+923300499582</p>
+                  <p className="text-gray-300 font-medium">+923300499584</p>
                 </div>
                 <div className="flex justify-center gap-4 mt-6">
                   <a href="https://wa.me/923330221141" target="_blank" rel="noopener noreferrer" className="relative w-12 h-12 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl">

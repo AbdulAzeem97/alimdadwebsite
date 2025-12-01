@@ -26,7 +26,7 @@ import {
 const About = () => {
   const stats = [
     { number: "20+", label: "Years Experience", icon: Clock },
-    { number: "20,000+", label: "Happy Pilgrims", icon: Users },
+    { number: "20K+", label: "Happy Pilgrims", icon: Users },
     { number: "100%", label: "Satisfaction Rate", icon: Heart },
     { number: "50+", label: "Destinations", icon: Globe }
   ];
@@ -161,12 +161,12 @@ const About = () => {
               </h2>
               <div className="space-y-4 text-gray-600">
                 <p>
-                  Founded in 2009, AL IMDAD TRAVELS began with a simple mission: to make spiritual journeys 
+                  Founded in 2006, AL IMDAD TRAVELS began with a simple mission: to make spiritual journeys 
                   accessible and comfortable for every Muslim family. What started as a small travel agency 
                   has grown into one of Pakistan's most trusted names in Hajj and Umrah services.
                 </p>
                 <p>
-                  Over the past 15+ years, we have successfully served over 10,000 pilgrims, helping them 
+                  Over the past 18+ years, we have successfully served over 10,000 pilgrims, helping them 
                   fulfill their religious obligations with peace of mind. Our commitment to excellence, 
                   attention to detail, and personalized service has earned us the trust of families across Pakistan.
                 </p>
@@ -199,7 +199,7 @@ const About = () => {
                   </div>
                   <div className="flex items-center space-x-3">
                     <CheckCircle className="w-5 h-5 text-green-300" />
-                    <span>20,000+ Satisfied Customers</span>
+                    <span>20K+ Satisfied Customers</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <CheckCircle className="w-5 h-5 text-green-300" />

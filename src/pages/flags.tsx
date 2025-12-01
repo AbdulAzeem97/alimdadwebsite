@@ -303,3 +303,24 @@ export const MxFlag = (props: React.SVGProps<SVGSVGElement>) => (
     <path fill="#fff" d="M450 300a120 120 0 0 0 0-240z"/>
   </svg>
 );
+
+// Argentina Flag
+export const ArFlag = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 900 600" {...props}>
+    <path fill="#75aad8" d="M0 0h900v200H0z"/>
+    <path fill="#fff" d="M0 200h900v200H0z"/>
+    <path fill="#75aad8" d="M0 400h900v200H0z"/>
+    <circle fill="#f8c42c" cx="450" cy="300" r="80"/>
+  </svg>
+);
+
+// Azerbaijan Flag
+export const AzFlag = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 900 600" {...props}>
+    <path fill="#0094bc" d="M0 0h900v200H0z"/>
+    <path fill="#e20011" d="M0 200h900v200H0z"/>
+    <path fill="#00af66" d="M0 400h900v200H0z"/>
+    <path fill="#fff" d="M450 300l40 60-40-20-40 20z"/>
+    <circle fill="#fff" cx="450" cy="300" r="15"/>
+  </svg>
+);

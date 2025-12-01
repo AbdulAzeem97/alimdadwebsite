@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Crown, Clock, Users, Shield, Star, CheckCircle, MapPin, Calendar, Plane } from "lucide-react";
 import kaabaImage from "@/assets/kaaba-hajj.jpg";
 import heromosque from "@/assets/hero-mosque.jpg";
+import soldoutImage from "@/assets/soldout.jpg";
 import { motion, AnimatePresence } from "framer-motion"; 
 const Hajj = () => {
   // Word rotation for the hero heading
@@ -160,7 +161,7 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* Packages Section - Coming Soon */}
+      {/* Packages Section - Sold Out */}
       <section className="py-20 bg-gradient-to-b from-background to-accent/5">
         <div className="container mx-auto px-4">
           <div className="text-center space-y-4 mb-16">
@@ -173,60 +174,15 @@ useEffect(() => {
             </p>
           </div>
 
-          {/* Coming Soon Card */}
+          {/* Sold Out Image */}
           <div className="max-w-2xl mx-auto">
-            <Card className="relative overflow-hidden group hover:shadow-2xl transition-all duration-500 border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
-              <CardContent className="p-12 text-center">
-                <div className="space-y-6">
-                  {/* Coming Soon Icon */}
-                  <div className="w-24 h-24 bg-gradient-to-br from-primary to-primary/80 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
-                    <Crown className="w-12 h-12 text-white" />
-                  </div>
-                  
-                  {/* Coming Soon Text */}
-                  <div className="space-y-4">
-                    <h3 className="text-4xl font-bold text-primary">Coming Soon</h3>
-                    <p className="text-xl text-muted-foreground">
-                      We are working hard to bring you the best Hajj packages for 2026. 
-                      Our team is preparing comprehensive packages that will provide you with 
-                      an unforgettable spiritual journey.
-                    </p>
-                  </div>
-                  
-                  {/* Features Preview */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
-                    <div className="flex items-center space-x-3 justify-center">
-                      <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
-                      <span className="text-sm font-medium">Premium Accommodation</span>
-                    </div>
-                    <div className="flex items-center space-x-3 justify-center">
-                      <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
-                      <span className="text-sm font-medium">Expert Guidance</span>
-                    </div>
-                    <div className="flex items-center space-x-3 justify-center">
-                      <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
-                      <span className="text-sm font-medium">Complete Support</span>
-                    </div>
-                    <div className="flex items-center space-x-3 justify-center">
-                      <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
-                      <span className="text-sm font-medium">Spiritual Training</span>
-                    </div>
-                  </div>
-                  
-                  {/* Contact Buttons */}
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-                    <Button variant="golden" size="lg">
-                      <Crown className="w-5 h-5 mr-2" />
-                      Get Notified
-                    </Button>
-                    <Button variant="outline" size="lg">
-                      <Calendar className="w-5 h-5 mr-2" />
-                      Contact Us
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="relative rounded-lg overflow-hidden shadow-2xl">
+              <img 
+                src={soldoutImage} 
+                alt="Hajj 2026 Sold Out"
+                className="w-full h-auto object-contain"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -393,7 +349,7 @@ useEffect(() => {
                   </div>
                   <div className="flex items-center space-x-3">
                     <Star className="w-6 h-6 text-primary" />
-                    <span>20,000+ Satisfied Pilgrims</span>
+                    <span>20K+ Satisfied Pilgrims</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <Crown className="w-6 h-6 text-primary" />
