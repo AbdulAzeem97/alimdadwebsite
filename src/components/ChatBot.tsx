@@ -50,11 +50,11 @@ const ChatBot = () => {
     
     "thailand": "🏝️ Thailand packages cover:\n\n• Bangkok (3 days)\n• Phuket (3 days)\n• Pattaya (1 day)\n\n7 days starting from $700 including:\n✅ Return flights\n✅ Hotel accommodation\n✅ Daily breakfast\n✅ Airport transfers\n✅ Guided tours\n✅ Visa assistance\n\nGreat for beach lovers and cultural enthusiasts. Interested in Thailand tours?",
     
-    "contact": "📞 Contact Information:\n\n📱 Phone: +92 333 0221141\n📱 WhatsApp: +92 333 0221141\n📧 Email: info@aitravels.com\n📍 Address: Karachi, Pakistan\n🕒 Office Hours: 9 AM - 6 PM (Mon-Sat)\n\nWe're also available on WhatsApp for quick queries!",
+    "contact": "📞 Contact Information:\n\n📱 Phone: +92 333 0221141\n📱 WhatsApp: +92 333 0221141\n📧 Email: info@aitravelspk.com\n📍 Address: Karachi, Pakistan\n🕒 Office Hours: 9 AM - 6 PM (Mon-Sat)\n\nWe're also available on WhatsApp for quick queries!",
     
-    "location": "📍 Office Location:\n\nAL IMDAD TRAVELS\nKarachi, Pakistan\n\n📱 Phone: +92 333 0221141\n📱 WhatsApp: +92 333 0221141\n📧 Email: info@aitravels.com\n🕒 Office Hours: 9 AM - 6 PM (Mon-Sat)\n\nWe're located in Karachi and serve customers nationwide. You can also contact us via WhatsApp for immediate assistance!",
+    "location": "📍 Office Location:\n\nAL IMDAD TRAVELS\nKarachi, Pakistan\n\n📱 Phone: +92 333 0221141\n📱 WhatsApp: +92 333 0221141\n📧 Email: info@aitravelspk.com\n🕒 Office Hours: 9 AM - 6 PM (Mon-Sat)\n\nWe're located in Karachi and serve customers nationwide. You can also contact us via WhatsApp for immediate assistance!",
     
-    "office": "🏢 Office Information:\n\nAL IMDAD TRAVELS\nKarachi, Pakistan\n\n📱 Phone: +92 333 0221141\n📱 WhatsApp: +92 333 0221141\n📧 Email: info@aitravels.com\n🕒 Office Hours: 9 AM - 6 PM (Mon-Sat)\n\nWe're located in Karachi and provide services to customers across Pakistan. Feel free to visit our office or contact us via phone/WhatsApp!",
+    "office": "🏢 Office Information:\n\nAL IMDAD TRAVELS\nKarachi, Pakistan\n\n📱 Phone: +92 333 0221141\n📱 WhatsApp: +92 333 0221141\n📧 Email: info@aitravelspk.com\n🕒 Office Hours: 9 AM - 6 PM (Mon-Sat)\n\nWe're located in Karachi and provide services to customers across Pakistan. Feel free to visit our office or contact us via phone/WhatsApp!",
     
     "price": "💰 Our competitive pricing:\n\n🕋 Hajj Packages:\n• Economy: $3,500\n• Standard: $4,500\n• Premium: $6,500\n• VIP: $8,500\n\n🌙 Umrah Packages:\n• 7 Days: $1,200\n• 10 Days: $1,500\n• 14 Days: $2,000\n• 21 Days: $2,800\n\n✈️ Tour Packages:\n• Malaysia: $800\n• Singapore: $900\n• Thailand: $700\n\nAll prices include taxes and fees. Would you like a detailed quote?",
     

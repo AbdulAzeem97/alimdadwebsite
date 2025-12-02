@@ -190,7 +190,7 @@ const PrivacyPolicy = () => {
                     <p className="font-semibold">Al-Imdad Travels (PVT) Ltd.</p>
                     <p>Since 2006 – Your Trusted Travel Partner</p>
                     <p>Phone: 021-34966410 / 11 | 021-34800090</p>
-                    <p>Email: info@aitravels.com</p>
+                    <p>Email: info@aitravelspk.com</p>
                     <p>Website: www.aitravels.com</p>
                   </div>
                 </div>

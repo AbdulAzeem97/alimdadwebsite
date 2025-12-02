@@ -353,8 +353,8 @@ function sendWelcomeEmail($email, $name, $isReactivation = false) {
         
         <div class='footer'>
             <p>This email was sent to $email</p>
-            <p>Website: <a href='https://alimdad.kubixcreative.com' style='color: #f59e0b;'>alimdad.kubixcreative.com</a></p>
-            <p><a href='https://alimdad.kubixcreative.com/api/newsletter?email=$email' class='unsubscribe-link'>Unsubscribe from this newsletter</a></p>
+            <p>Website: <a href='https://www.aitravels.com' style='color: #f59e0b;'>www.aitravels.com</a></p>
+            <p><a href='https://www.aitravels.com/api/newsletter?email=$email' class='unsubscribe-link'>Unsubscribe from this newsletter</a></p>
         </div>
     </body>
     </html>
@@ -363,8 +363,8 @@ function sendWelcomeEmail($email, $name, $isReactivation = false) {
     $headers = [];
     $headers[] = 'MIME-Version: 1.0';
     $headers[] = 'Content-type: text/html; charset=UTF-8';
-    $headers[] = 'From: AL IMDAD TRAVELS <noreply@alimdad.kubixcreative.com>';
-    $headers[] = 'Reply-To: info@aitravels.com';
+    $headers[] = 'From: AL IMDAD TRAVELS <noreply@aitravels.com>';
+    $headers[] = 'Reply-To: info@aitravelspk.com';
     $headers[] = 'X-Mailer: PHP/' . phpversion();
     
     return mail($email, $subject, $emailBody, implode("\r\n", $headers));
@@ -456,7 +456,7 @@ function sendUnsubscribeEmail($email, $name) {
         </div>
         
         <div class='footer'>
-            <p>Website: <a href='https://alimdad.kubixcreative.com' style='color: #f59e0b;'>alimdad.kubixcreative.com</a></p>
+            <p>Website: <a href='https://www.aitravels.com' style='color: #f59e0b;'>www.aitravels.com</a></p>
         </div>
     </body>
     </html>
@@ -465,8 +465,8 @@ function sendUnsubscribeEmail($email, $name) {
     $headers = [];
     $headers[] = 'MIME-Version: 1.0';
     $headers[] = 'Content-type: text/html; charset=UTF-8';
-    $headers[] = 'From: AL IMDAD TRAVELS <noreply@alimdad.kubixcreative.com>';
-    $headers[] = 'Reply-To: info@aitravels.com';
+    $headers[] = 'From: AL IMDAD TRAVELS <noreply@aitravels.com>';
+    $headers[] = 'Reply-To: info@aitravelspk.com';
     $headers[] = 'X-Mailer: PHP/' . phpversion();
     
     return mail($email, $subject, $emailBody, implode("\r\n", $headers));

@@ -22,6 +22,8 @@ const BookingSection = () => {
     hajjDays: '',
     departureCity: '',
     customCity: '',
+    passportNumber: '',
+    passportExpiry: '',
     
     // Umrah fields
     umrahDays: '',
@@ -108,36 +110,41 @@ const BookingSection = () => {
         name: formData.clientName || formData.studentName,
         email: formData.email || formData.studentEmail,
         phone: formData.contactNumber || formData.studentContact,
-        travelers: formData.travelers || '1',
+        adults: parseInt(formData.travelers || '1', 10),
+        travelers: parseInt(formData.travelers || '1', 10),
       };
 
       // Add service-specific fields
       if (serviceType === 'hajj') {
-        requestData.packageName = formData.hajjPackage;
-        requestData.travelDate = formData.hajjYear;
-        requestData.departureCity = formData.departureCity || formData.customCity;
-        requestData.days = formData.hajjDays;
+        requestData.packageName = formData.hajjPackage || 'Hajj Package';
+        requestData.travelDate = formData.hajjYear || '';
+        requestData.departureCity = formData.departureCity || formData.customCity || '';
+        requestData.days = formData.hajjDays || '';
+        requestData.passportNumber = formData.passportNumber || '';
+        requestData.passportExpiry = formData.passportExpiry || '';
       } else if (serviceType === 'umrah') {
-        requestData.packageName = `Umrah Package - ${formData.hotelCategory}`;
-        requestData.travelDate = formData.umrahDate;
-        requestData.days = formData.umrahDays;
-        requestData.hotelCategory = formData.hotelCategory;
+        requestData.packageName = `Umrah Package - ${formData.hotelCategory || 'Standard'}`;
+        requestData.travelDate = formData.umrahDate || '';
+        requestData.days = formData.umrahDays || '';
+        requestData.hotelCategory = formData.hotelCategory || '';
+        requestData.passportNumber = formData.passportNumber || '';
+        requestData.passportExpiry = formData.passportExpiry || '';
       } else if (serviceType === 'flights') {
-        requestData.packageName = `Flight Booking - ${formData.from} to ${formData.to}`;
-        requestData.travelDate = formData.departure;
-        requestData.returnDate = formData.return;
-        requestData.from = formData.from;
-        requestData.to = formData.to;
-        requestData.tripType = formData.tripType;
+        requestData.packageName = `Flight Booking - ${formData.from || ''} to ${formData.to || ''}`;
+        requestData.travelDate = formData.departure || '';
+        requestData.returnDate = formData.return || '';
+        requestData.from = formData.from || '';
+        requestData.to = formData.to || '';
+        requestData.tripType = formData.tripType || 'one-way';
       } else if (serviceType === 'visas') {
-        requestData.packageName = `Visa Application - ${formData.visaCountry}`;
-        requestData.travelDate = formData.visaTravelDate;
-        requestData.visaCountry = formData.visaCountry;
+        requestData.packageName = `Visa Application - ${formData.visaCountry || 'General'}`;
+        requestData.travelDate = formData.visaTravelDate || '';
+        requestData.visaCountry = formData.visaCountry || '';
       } else if (serviceType === 'tours') {
-        requestData.packageName = `Tour Package - ${formData.tourDestination}`;
-        requestData.travelDate = formData.tourDate;
-        requestData.days = formData.tourDays;
-        requestData.destination = formData.tourDestination;
+        requestData.packageName = `Tour Package - ${formData.tourDestination || 'General'}`;
+        requestData.travelDate = formData.tourDate || '';
+        requestData.days = formData.tourDays || '';
+        requestData.destination = formData.tourDestination || '';
       } else if (serviceType === 'study-abroad') {
         requestData.packageName = `Study Abroad - ${formData.studyCountry}`;
         requestData.studyCountry = formData.studyCountry;
@@ -146,7 +153,7 @@ const BookingSection = () => {
       }
 
       // Send to backend
-      const response = await fetch('https://alimdad.kubixcreative.com/backend/booking-handler.php', {
+      const response = await fetch('https://www.aitravels.com/backend/booking-handler.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -154,7 +161,21 @@ const BookingSection = () => {
         body: JSON.stringify(requestData),
       });
 
+      // Check if response is JSON
+      const contentType = response.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) {
+        const text = await response.text();
+        console.error('Non-JSON response received:', text.substring(0, 200));
+        throw new Error('Server returned an error. Please check if the backend is properly configured.');
+      }
+
       const result = await response.json();
+      
+      // Log validation errors for debugging
+      if (!result.success && result.errors) {
+        console.error('Validation errors:', result.errors);
+        console.error('Request data sent:', requestData);
+      }
 
       if (result.success) {
         toast({
@@ -173,6 +194,8 @@ const BookingSection = () => {
           hajjDays: '',
           departureCity: '',
           customCity: '',
+          passportNumber: '',
+          passportExpiry: '',
           umrahDays: '',
           umrahDate: '',
           hotelCategory: '',
@@ -194,13 +217,20 @@ const BookingSection = () => {
           studentEmail: ''
         });
       } else {
-        throw new Error(result.message || 'Failed to submit request');
+        // Show detailed error message with validation errors
+        const errorMessage = result.errors && result.errors.length > 0
+          ? `Validation failed: ${result.errors.join(', ')}`
+          : result.message || 'Failed to submit request';
+        throw new Error(errorMessage);
       }
     } catch (error: any) {
       console.error('Error submitting request:', error);
+      const errorMessage = error instanceof Error 
+        ? error.message 
+        : "Failed to submit request. Please check your connection and try again, or contact us directly via phone/WhatsApp.";
       toast({
         title: "Error Submitting Request",
-        description: error.message || "Please try again or contact us directly via phone/WhatsApp.",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {
@@ -397,11 +427,35 @@ const BookingSection = () => {
                       </div>
                     </div>
 
+                    {/* Passport Information - Required for Hajj */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-gray-200">
+                      <div>
+                        <Label htmlFor="passport-number" className="text-gray-700 font-semibold">Passport Number *</Label>
+                        <Input 
+                          placeholder="Enter passport number" 
+                          value={formData.passportNumber}
+                          onChange={(e) => handleInputChange('passportNumber', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="passport-expiry" className="text-gray-700 font-semibold">Passport Expiry Date *</Label>
+                        <Input 
+                          type="date"
+                          value={formData.passportExpiry}
+                          onChange={(e) => handleInputChange('passportExpiry', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                    </div>
+
                     <div className="flex flex-col sm:flex-row gap-4">
                     <Button 
                       type="submit" 
                       variant="golden" 
-                      size="lg" 
+                        size="lg" 
                         className="flex-1"
                       loading={loading}
                     >
@@ -520,11 +574,35 @@ const BookingSection = () => {
                       </div>
                     </div>
 
+                    {/* Passport Information - Required for Umrah */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-gray-200">
+                      <div>
+                        <Label htmlFor="passport-number" className="text-gray-700 font-semibold">Passport Number *</Label>
+                        <Input 
+                          placeholder="Enter passport number" 
+                          value={formData.passportNumber}
+                          onChange={(e) => handleInputChange('passportNumber', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="passport-expiry" className="text-gray-700 font-semibold">Passport Expiry Date *</Label>
+                        <Input 
+                          type="date"
+                          value={formData.passportExpiry}
+                          onChange={(e) => handleInputChange('passportExpiry', e.target.value)}
+                          className="form-input"
+                          required
+                        />
+                      </div>
+                    </div>
+
                     <div className="flex flex-col sm:flex-row gap-4">
                     <Button 
                       type="submit" 
                       variant="golden" 
-                      size="lg" 
+                        size="lg" 
                         className="flex-1"
                       loading={loading}
                     >

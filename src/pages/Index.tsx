@@ -322,7 +322,7 @@ const ContactCTA = () => {
     {
       icon: Mail,
       title: "Email Us",
-      value: "info@aitravels.com",
+      value: "info@aitravelspk.com",
       action: "Send Email",
       color: "from-yellow-600 to-amber-700"
     },
@@ -361,7 +361,7 @@ const ContactCTA = () => {
                 case "Call Us Now":
                   return "tel:+923300499575";
                 case "Email Us":
-                  return "mailto:info@aitravels.com?subject=Travel Inquiry - AL IMDAD TRAVELS&body=Hello, I am interested in your travel services. Please provide me with more information about your packages.";
+                  return "mailto:info@aitravelspk.com?subject=Travel Inquiry - AL IMDAD TRAVELS&body=Hello, I am interested in your travel services. Please provide me with more information about your packages.";
                 case "Visit Our Office":
                   return "https://www.google.com/maps/dir//AL+IMDAD+TRAVELS+PVT+LTD+(BUKHARI+TRAVELS)+PLOT+%23%D8%8C+FL-4%2F10+Ground+floor%D8%8C+Office+%23+1+MAIN+RASHID%D8%8C+NINHAS+ROAD%D8%8C+near+NIPA+CHOWRANGI,+Block+5+Gulshan-e-Iqbal,+Karachi%E2%80%AD/@24.9197337,67.0950648,16z/data=!4m5!4m4!1m0!1m2!1m1!1s0x3eb338ccc58cfddb:0x70190a2c3a7d667f";
                 default:

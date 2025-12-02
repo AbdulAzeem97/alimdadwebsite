@@ -48,7 +48,7 @@ const Contact = () => {
 
     try {
       // Using PHP backend for email delivery
-      const response = await fetch('https://alimdad.kubixcreative.com/backend/contact-handler.php', {
+      const response = await fetch('https://www.aitravels.com/backend/contact-handler.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -62,6 +62,14 @@ const Contact = () => {
           message: formData.message,
         }),
       });
+
+      // Check if response is JSON
+      const contentType = response.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) {
+        const text = await response.text();
+        console.error('Non-JSON response received:', text.substring(0, 200));
+        throw new Error('Server returned an error. Please check if the backend is properly configured.');
+      }
 
       const result = await response.json();
 
@@ -85,9 +93,12 @@ const Contact = () => {
       }
     } catch (error) {
       console.error('Error sending message:', error);
+      const errorMessage = error instanceof Error 
+        ? error.message 
+        : "Failed to send message. Please check your connection and try again, or contact us directly via phone/WhatsApp.";
       toast({
         title: "Error Sending Message",
-        description: error.message || "Please try again or contact us directly via phone/WhatsApp.",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {
@@ -105,7 +116,7 @@ const Contact = () => {
   };
 
   const handleEmailClick = () => {
-    window.open('mailto:info@aitravels.com', '_self');
+    window.open('mailto:info@aitravelspk.com', '_self');
   };
 
   const contactInfo = [
@@ -126,7 +137,7 @@ const Contact = () => {
     {
       icon: Mail,
       title: "Email Address",
-      value: "info@aitravels.com",
+      value: "info@aitravelspk.com",
       action: handleEmailClick,
       color: "gray"
     },

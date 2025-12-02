@@ -81,7 +81,7 @@ if (empty($packageName)) {
     $errors[] = 'Package name is required';
 }
 
-// Travel date is optional for some services
+// Travel date is optional for some services (except study-abroad)
 if (empty($travelDate) && in_array(strtolower($packageType), ['hajj', 'umrah', 'flights', 'tours', 'visas'])) {
     $errors[] = 'Travel date is required';
 }
@@ -136,7 +136,7 @@ if (!empty($packagePrice)) {
 }
 
 // Prepare email content
-$to = 'info@aitravels.com';
+$to = 'info@aitravelspk.com';
 $subject = "🕌 New Booking Request - $packageType - $name";
 
 // Create HTML email template
@@ -437,7 +437,7 @@ $emailBody = "
     
     <div class='footer'>
         <p>This booking request was submitted from the AL IMDAD TRAVELS website.</p>
-        <p>Website: <a href='https://alimdad.kubixcreative.com' style='color: #059669;'>alimdad.kubixcreative.com</a></p>
+        <p>Website: <a href='https://www.aitravels.com' style='color: #059669;'>www.aitravels.com</a></p>
         <p><strong>Please contact the customer within 2 hours to confirm the booking.</strong></p>
     </div>
 </body>
@@ -448,7 +448,7 @@ $emailBody = "
 $headers = [];
 $headers[] = 'MIME-Version: 1.0';
 $headers[] = 'Content-type: text/html; charset=UTF-8';
-$headers[] = 'From: AL IMDAD TRAVELS <noreply@alimdad.kubixcreative.com>';
+    $headers[] = 'From: AL IMDAD TRAVELS <noreply@aitravels.com>';
 $headers[] = 'Reply-To: ' . $email;
 $headers[] = 'X-Mailer: PHP/' . phpversion();
 $headers[] = 'X-Priority: 1';

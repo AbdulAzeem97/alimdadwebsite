@@ -4,7 +4,7 @@
  * Backend for Hostinger hPanel
  * 
  * This file handles contact form submissions and sends emails
- * to info@aitravels.com
+ * to info@aitravelspk.com
  */
 
 // Enable CORS for cross-origin requests
@@ -106,7 +106,7 @@ if (!empty($errors)) {
 }
 
 // Prepare email content
-$to = 'info@aitravels.com';
+$to = 'info@aitravelspk.com';
 $subject = "🕌 New Contact Form Submission - $name";
 
 // Create HTML email template
@@ -260,7 +260,7 @@ $emailBody = "
     
     <div class='footer'>
         <p>This message was sent from the AL IMDAD TRAVELS website contact form.</p>
-        <p>Website: <a href='https://alimdad.kubixcreative.com' style='color: #f59e0b;'>alimdad.kubixcreative.com</a></p>
+        <p>Website: <a href='https://www.aitravels.com' style='color: #f59e0b;'>www.aitravels.com</a></p>
     </div>
 </body>
 </html>
@@ -270,7 +270,7 @@ $emailBody = "
 $headers = [];
 $headers[] = 'MIME-Version: 1.0';
 $headers[] = 'Content-type: text/html; charset=UTF-8';
-$headers[] = 'From: AL IMDAD TRAVELS <noreply@alimdad.kubixcreative.com>';
+    $headers[] = 'From: AL IMDAD TRAVELS <noreply@aitravels.com>';
 $headers[] = 'Reply-To: ' . $email;
 $headers[] = 'X-Mailer: PHP/' . phpversion();
 $headers[] = 'X-Priority: 1';

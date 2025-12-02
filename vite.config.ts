@@ -40,5 +40,5 @@ export default defineConfig(({ mode }) => ({
       },
     },
   },
-  base: './', // This ensures relative paths work on Hostinger
+  base: '/', // Use absolute paths for better compatibility
 }));

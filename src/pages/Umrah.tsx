@@ -669,7 +669,7 @@ const Umrah = () => {
                     variant="outline" 
                     size="lg"
                     className="w-full sm:w-auto"
-                    onClick={() => window.open('mailto:info@aitravels.com')}
+                    onClick={() => window.open('mailto:info@aitravelspk.com')}
                   >
                     <Mail className="w-5 h-5 mr-2" />
                     Email Us
@@ -884,7 +884,7 @@ const Umrah = () => {
                     variant="outline" 
                     size="lg"
                     className="bg-white/90 backdrop-blur-md border-white text-gray-900 hover:bg-white shadow-2xl w-full sm:w-auto text-sm sm:text-base"
-                    onClick={() => window.open('mailto:info@aitravels.com')}
+                    onClick={() => window.open('mailto:info@aitravelspk.com')}
                   >
                     <Mail className="w-4 h-4 mr-2" />
                     Email

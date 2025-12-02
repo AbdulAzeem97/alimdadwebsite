@@ -1,0 +1,22 @@
+{
+  "name": "AL IMDAD TRAVELS",
+  "short_name": "AL IMDAD",
+  "description": "Premium Hajj and Umrah & Travel Services",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#D4AF37",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/AIT.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/AIT.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

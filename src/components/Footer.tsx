@@ -359,7 +359,7 @@ const Footer = () => {
 
                 <div className="flex flex-col sm:flex-row sm:items-start sm:space-x-3">
                   <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500 mx-auto sm:mx-0 mb-1 sm:mb-0" />
-                  <p className="text-gray-300">info@aitravels.com</p>
+                  <p className="text-gray-300">info@aitravelspk.com</p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-start sm:space-x-3">

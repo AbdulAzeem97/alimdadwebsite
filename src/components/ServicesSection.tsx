@@ -258,9 +258,9 @@ const ServicesSection = () => {
                         <Mail className="w-5 h-5 text-yellow-300" />
                       </div>
                       <h5 className="text-sm font-bold text-white mb-1">Email Us</h5>
-                      <p className="text-yellow-100 mb-3 font-medium text-xs">info@aitravels.com</p>
+                      <p className="text-yellow-100 mb-3 font-medium text-xs">info@aitravelspk.com</p>
                       <a 
-                        href="mailto:info@aitravels.com"
+                        href="mailto:info@aitravelspk.com"
                         className="inline-flex items-center justify-center px-4 py-2 bg-white text-yellow-600 rounded-lg text-xs font-semibold hover:bg-yellow-50 transition-colors transform hover:scale-105 shadow-lg"
                       >
                         Send Email

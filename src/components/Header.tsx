@@ -121,10 +121,10 @@ const Header = () => {
                 +92 330 0499575
               </span>
             </a>
-            <a href="mailto:info@aitravels.com" className="flex items-center space-x-2 hover:opacity-90 cursor-pointer transition-opacity">
+            <a href="mailto:info@aitravelspk.com" className="flex items-center space-x-2 hover:opacity-90 cursor-pointer transition-opacity">
               <Mail className="w-4 h-4 md:w-5 md:h-5 text-black" />
               <span className="font-semibold text-sm md:text-base text-black hidden md:inline">
-                info@aitravels.com
+                info@aitravelspk.com
               </span>
               <span className="font-semibold text-sm md:text-base text-black md:hidden">
                 Email Us
